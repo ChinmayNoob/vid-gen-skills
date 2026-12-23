@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- "Pare" is invented for this example, and so are its numbers. They still add up: 1240 skipped + 14 run = 1254, and 242 s / 1.8 s = 134.
+       Rows keep their spaces, so each one stays on a single line here. -->
+  <div class="card" id="card-session"><div class="sheet">
+
+    <!-- the first frame is already a finished run -->
+    <section class="blk">
+      <div class="ln cmd">npm test</div>
+      <div class="ln keep">1254 passed        <b data-zoom data-a="four" data-dur=".3" data-sfx-end="lock">4m 02s</b></div>
+      <div class="ln cmd" data-l="02" data-a="stopped" data-sfx="key20" data-dur="1.45" data-sfx-end="enter">git push --no-verify</div>
+    </section>
+
+    <section class="blk" data-l="03">
+      <div class="ln">cart/total.ts</div>
+      <div class="ln">41    .reduce(add, 0)</div>
+      <div class="diff" data-a="starts" data-dur=".4" data-sfx="tick" data-sfx-end="key11">
+        <div class="ln del">42  return sum</div>
+        <div class="ln add">42  return sum<b> - discount</b></div>
+        <div class="ln">43  }</div>
+      </div>
+    </section>
+
+    <section class="blk" data-l="04">
+      <div class="ln cmd" data-a=".1" data-sfx="key9" data-dur=".67" data-sfx-end="enter">pare test</div>
+      <div class="ln keep" data-a="tests" data-sfx="tick">run   cart/       14 tests</div>
+      <div class="stream" data-rows="3" data-a="skips" data-sfx-end="stream">
+        <div class="ln">skip  checkout/  212 tests</div>
+        <div class="ln">skip  search/    318 tests</div>
+        <div class="ln">skip  account/   204 tests</div>
+        <div class="ln">skip  admin/     176 tests</div>
+        <div class="ln">skip  email/     141 tests</div>
+        <div class="ln">skip  export/    189 tests</div>
+      </div>
+      <div class="ln keep" data-l="05" data-a="out" data-sfx="tick">ran 14 of 1254</div>
+      <div class="ln ok" data-l="06" data-a="green" data-sfx="pass:-5">14 passed          <b data-zoom data-a="two" data-dur=".3" data-sfx-end="lock">1.8s</b></div>
+    </section>
+
+    <!-- one scale: 805 px is 242 s, so 1.8 s is 6 px -->
+    <section class="blk" data-l="07">
+      <div class="ln" data-a="suite">before  <i class="bar" data-a="suite" data-w0="0" data-w="805" data-sfx-end="tick"></i> 4m 02s</div>
+      <div class="ln keep" data-a="faster">pare    <i class="bar on" data-a="faster" data-w0="0" data-w="6" data-dur=".15" data-sfx-end="tick"></i> 1.8s</div>
+      <div class="ln"> </div>
+      <div class="ln cmd hold" data-l="08" data-a="one" data-sfx="key22">npm i -g @example/pare</div>
+    </section>
+  </div></div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script src="terminal.js"></script>

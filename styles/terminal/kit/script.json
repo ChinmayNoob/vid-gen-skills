@@ -1,0 +1,10 @@
+{ "lines": [
+  { "id": "01", "beat": "slow", "say": "Our test suite took four minutes.", "pause": 0.3, "v": { "type": "card", "card": "session" } },
+  { "id": "02", "beat": "slow", "say": "So we stopped running it before every push.", "pause": 0.35, "v": { "type": "card", "card": "session" } },
+  { "id": "03", "beat": "diff", "say": "So we built Pare, which starts from the lines you changed.", "pause": 0.25, "v": { "type": "card", "card": "session" } },
+  { "id": "04", "beat": "run", "say": "Then it finds the tests that reach them, and skips the rest.", "v": { "type": "card", "card": "session" } },
+  { "id": "05", "beat": "run", "say": "Fourteen tests run, out of more than twelve hundred.", "cap": "14 tests run, out of more than 1,200.", "pause": 0.5, "v": { "type": "card", "card": "session" } },
+  { "id": "06", "beat": "run", "say": "And it is green in under two seconds.", "pause": 0.6, "v": { "type": "card", "card": "session" } },
+  { "id": "07", "beat": "get", "say": "The same suite, a hundred and thirty times faster.", "cap": "The same suite, 130 times faster.", "pause": 0.4, "v": { "type": "card", "card": "session" } },
+  { "id": "08", "beat": "get", "say": "It is one install away.", "cap": "It's one install away.", "v": { "type": "card", "card": "session" } }
+] }

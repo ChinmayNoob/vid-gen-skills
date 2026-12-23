@@ -1,0 +1,12 @@
+{
+  "feel": "One dark sheet, forty columns wide, written by one cursor. Commands are typed, output prints and goes quiet, and the camera closes in on the one line that matters. Dry and exact: no window, no glow, colour only for a verdict.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.35, "cfg": 0.45, "tempo": 1.2, "pause": 0.15 },
+  "gaps": { "line": 0.1, "chapter": 0.3 },
+  "hold": 3,
+  "fps": 30,
+  "cut": { "picture": "cut", "chapter": "cut" },
+  "reveal": "fade",
+  "camera": "snap",
+  "tail": 1.6,
+  "sound": { "chapter": "feed", "db": -13, "hit_db": -8, "music_db": -22 }
+}

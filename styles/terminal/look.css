@@ -1,0 +1,38 @@
+/* Terminal: one dark sheet of 40 x 10 cells, one cursor. No window, no glow, no syntax colours. Type is Martian Mono (OFL) at 75% width, where a letter is exactly 0.6 em.
+   A card holds one .sheet of .blk sections, each one screen high; terminal.js feeds the sheet up a screen at a block's first line.
+   Lime (--acc) is the cursor and a verdict: passed, added, ours. Coral (--bad) is failed or removed. Neither is ever decoration.
+   Pieces, one row each (content is 38 columns, 7 rows under the caption):
+     .blk             one beat; data-l="<its first line>", except on the first block. Its caption (a # comment) is made from `cap`
+     .ln              a row of output. With data-a it prints on the word, bright, then cools to grey; without, it is already there
+     .ln.keep, <b>    the row, or the words, that stay bright
+     .ln.cmd          a command, typed from its cue. .hold: Enter is never pressed (the last command)
+     .ln.ok .ln.bad   the verdict, with a tick or a cross drawn in the gutter
+     .stream          .ln rows running through a window of data-rows rows: the noise
+     .diff            .ln rows with one .del, and one .add whose <b> the cursor types
+     [data-zoom]      on a <b>: the camera closes in on it and the cursor becomes its underline
+     .bar             inside a .ln, data-w0 / data-w in px (35 a cell); what follows it in the row prints when it stops. .bar.on is ours */
+@font-face { font-family:"Martian Mono"; src:url(fonts/martian-mono.ttf); font-weight:100 800; font-stretch:75% 112.5%; }
+:root { --bg:#131210; --ink:#efe9dc; --dim:#9a9486; --faint:#34322d; --acc:#c5f03a; --bad:#ff6a5e; --add-band:rgba(197,240,58,.13); --del-band:rgba(255,106,94,.14);
+  --bar:var(--dim); --bar-on:var(--acc); --line:3px; --frame-radius:4px; --font:"Martian Mono",ui-monospace,monospace; --head-stretch:75%; --head-weight:700; }
+html, body { background:var(--bg); font-stretch:75%; }
+#stage:not(.shot) { left:160px; top:90px; transform:scale(1.2); }
+#stage.shot { outline-color:var(--faint); } #spot { outline-color:var(--acc); }
+#stage:not(.shot) ~ #cap { display:none; }
+
+.sheet { position:absolute; left:0; top:0; width:1600px; transform-origin:0 0; background:radial-gradient(circle, var(--faint) 1.5px, transparent 2.2px) 82.5px 10px / 35px 80px; }
+.blk { position:relative; height:900px; padding:50px 100px; }
+.ln { position:relative; height:80px; padding-left:70px; white-space:pre; font:400 58.3333px/80px "Martian Mono", monospace; font-stretch:75%; color:color-mix(in srgb, var(--dim) calc(var(--cool, 1) * 100%), var(--ink)); }
+.ln.say, .ln.keep, .ln.cmd, .ln b, .ln.add { color:var(--ink); } .ln.keep { font-weight:600; } .ln.cmd, .ln b { font-weight:700; }
+.ln > .g { position:absolute; left:0; top:0; font-weight:400; color:var(--dim); }
+.ln > svg.g { top:14px; width:52px; height:52px; fill:none; stroke:currentColor; stroke-width:9; stroke-linecap:square; }
+.ok, .ok b, .ok > .g, .add > .g { color:var(--acc); } .bad, .bad b, .bad > .g, .del > .g { color:var(--bad); } .ln.ok, .ln.bad, .add > .g, .del > .g { font-weight:700; }
+.ok::before, .bad::before, .add::before, .del::before { content:""; position:absolute; left:-100px; right:-100px; top:3px; bottom:3px; z-index:-1; opacity:var(--band, 1); }
+.ok::before { background:var(--acc); } .bad::before { background:var(--bad); } .add::before { background:var(--add-band); } .del::before { background:var(--del-band); }
+.del s { position:relative; text-decoration:none; } .del s::after { content:""; position:absolute; left:0; top:50%; height:5px; width:calc(var(--cut, 0) * 100%); background:var(--bad); }
+.add { clip-path:inset(0 -200px); }
+.stream { overflow:hidden; } .stream > div { will-change:transform; }
+.ln .bar { position:static; display:inline-block; height:44px; vertical-align:-6px; } .bar.on + .val { color:var(--acc); font-weight:700; }
+#cur { position:absolute; left:0; top:0; background:var(--acc); z-index:5; }
+
+/* the shared card pieces, for a diagram or a title between sessions */
+.accent { background:none; color:var(--acc); padding:0; } .node { border-color:var(--dim); border-radius:0; } .node.on { background:none; color:var(--acc); border-color:var(--acc); }

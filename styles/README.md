@@ -9,6 +9,7 @@ A style is a folder with two files: `style.json` (pace, cuts, camera, sound) and
 | `cobalt` | a launch post: blue field, huge words, quick cuts, sound | one topic, under a minute |
 | `vox` | a paper collage on one engraved board the camera flies across: Caslon, one yellow, marker ink, halftone cut-outs, ransom-note numbers, every piece slapped down and wobbling | opt-in, for a story: how something came to be, a journey through the product, a history, a route. Not a screen walkthrough (see below) |
 | `ember` | a machine in a dark room: one glowing red on black, huge condensed serif words, every landing a thud and a kick of the frame, scenes that rush through each other | opt-in, for a launch, a benchmark, a big claim with numbers. Not yet used on a finished video (see below) |
+| `terminal` | one dark sheet of forty columns written by one lime cursor: commands are typed, output prints and goes quiet, the camera closes in on the number that matters. Poster-sized type, no window | opt-in, for a command-line tool, an API, a build, an agent. Not yet used on a finished video (see below) |
 
 ## The dials
 
@@ -51,6 +52,10 @@ Copy the nearest `look.css` and set its tokens. Text reads at 4.5:1 or better on
 ## Ember
 
 `ember` is opt-in: choose it when the user wants impact, and has short claims and real numbers to land. Derived on 23 Dec 2026 from a launch film the user gave as a reference. Its `kit/` brings `ember.js` (the type, the machines, the kick), a set of tuned sounds with the script that draws them (`sfx_ember.py`), two fonts and an example scene that shows most pieces. Read [ember/STORY.md](ember/STORY.md) before the beat table. For another colour, change the five colour tokens at the top of `look.css` together.
+
+## Terminal
+
+`terminal` is opt-in: choose it when the proof is text (a command, its output, a diff) and not a screen. Its `kit/` brings `terminal.js` (typing, streams, diffs, the zoom, the cursor), dry key and beep sounds with the script that draws them (`sfx_terminal.py`), Martian Mono, and an example session. Read [terminal/STORY.md](terminal/STORY.md) before the beat table. The narration shows as a `#` comment, so `cap` has room for two rows of 38 letters.
 
 ## What the user has turned down
 
