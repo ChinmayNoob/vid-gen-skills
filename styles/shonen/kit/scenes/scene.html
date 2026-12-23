@@ -1,0 +1,87 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+  <!-- "Kiln" is invented for this example, and so are its numbers: 412 - 9 = 403, and 38 / 2 = 19. Bars: 2 px a package, 17 px a minute. Keep type above y 740. -->
+
+  <!-- the title is there from the first frame -->
+  <div class="card" id="card-title">
+    <div class="ep" data-n="1" data-a=".08" data-sfx="clack"></div>
+    <div class="hit" style="left:104px;top:214px;font-size:112px">The build that</div>
+    <div class="hit sun" style="left:96px;top:318px;font-size:196px">Never waits</div>
+    <div class="stroke" style="left:130px;top:520px;width:1040px;height:125px" data-a="kiln"></div>
+    <div class="lab" style="left:220px;top:568px;rotate:-2.9deg" data-a="kiln">Kiln &nbsp;·&nbsp; out today</div>
+  </div>
+
+  <!-- the rival: the old number, and the dark closing in on it -->
+  <div class="card" id="card-rival" data-mood="rival">
+    <div class="tag" style="left:420px;top:150px" data-a="push" data-sfx="ka"><span>Every push</span></div>
+    <div class="hit" style="left:400px;top:214px;font-size:400px;rotate:-3deg" data-a=".6" data-sfx="ka:-6">38</div>
+    <div class="hit" style="left:930px;top:402px;font-size:170px;rotate:-3deg" data-a="minutes" data-sfx="ka">min</div>
+  </div>
+
+  <!-- the picture slot with no picture: it draws itself. Put <img src="../art/hero.png"> inside to use one -->
+  <div class="card" id="card-turn">
+    <div class="art cutin" data-a="kiln" data-sfx="shing"></div>
+    <div class="hit" style="left:150px;top:250px;font-size:300px;rotate:-5.1deg" data-a="kiln">Kiln</div>
+    <div class="jp" lang="ja" style="left:1230px;top:40px;font-size:150px" data-a="kiln" data-dur=".7">ザッ</div>
+    <div class="tag" style="left:176px;top:560px;rotate:-5.1deg" data-a="changed" data-sfx="ka"><span>Only what changed</span></div>
+  </div>
+
+  <div class="card" id="card-count">
+    <div class="tag" style="left:150px;top:470px" data-a="packages#1" data-sfx="ka"><span>412 packages</span></div>
+    <div class="hit sun" style="left:140px;top:110px;font-size:330px;rotate:-3deg" data-a="nine" data-sfx="ka:-6">9</div>
+    <div class="hit" style="left:400px;top:282px;font-size:120px;rotate:-3deg" data-a="nine" data-u="04">rebuilt</div>
+    <div class="bar" style="left:150px;top:560px" data-a="packages#1" data-w0="0" data-w="824" data-dur=".5" data-sfx-end="ka"></div>
+    <div class="bar on" style="left:150px;top:560px" data-a="packages#1" data-w0="0" data-w="18" data-dur=".1"></div>
+    <div class="hit" style="left:400px;top:282px;font-size:120px;rotate:-3deg" data-l="05" data-a="0">rebuilt</div>
+    <div class="bar on hatch" style="left:168px;top:560px" data-l="05" data-a="cache" data-w0="0" data-w="806" data-dur=".5" data-sfx-end="ka"></div>
+    <div class="hit" style="left:880px;top:300px;font-size:200px;rotate:-3deg" data-l="05" data-a=".3" data-sfx="ka:-6">403</div>
+    <div class="hit sun" style="left:884px;top:440px;font-size:92px;rotate:-3deg" data-l="05" data-a="cache">from cache</div>
+  </div>
+
+  <!-- the quietest line; the wind-up of the strike starts under it -->
+  <div class="card" id="card-calm" data-mood="calm">
+    <div class="hit lc" style="left:420px;top:300px;font-size:88px;rotate:0deg" data-a="same">Same repo.</div>
+    <div class="hit lc" style="left:420px;top:410px;font-size:88px;rotate:0deg" data-a="same#2">Same laptop.</div>
+    <div class="jp calm" lang="ja" style="left:1230px;top:200px" data-a="laptop">シーン</div>
+  </div>
+
+  <!-- the one strike -->
+  <div class="card" id="card-strike">
+    <div class="aura" style="left:140px;top:0;width:1080px;height:900px" data-a=".22" data-sfx="roar:-8"></div>
+    <div class="hit sun" style="left:460px;top:214px;font-size:400px;rotate:-3deg" data-a="two" data-sfx="rise:-16 don:-3" data-fx="ドン">2</div>
+    <div class="hit" style="left:720px;top:402px;font-size:170px;rotate:-3deg" data-a="minutes" data-sfx="ka">min</div>
+    <div class="tag" style="left:420px;top:150px" data-a=".55" data-sfx="ka"><span>With Kiln</span></div>
+  </div>
+
+  <div class="card" id="card-versus">
+    <div class="tag" style="left:110px;top:120px"><span>Full rebuild</span></div>
+    <div class="hit" style="left:100px;top:190px;font-size:250px;rotate:-3deg">38</div>
+    <div class="hit" style="left:440px;top:300px;font-size:110px;rotate:-3deg">min</div>
+    <div class="bar" style="left:110px;top:520px" data-a=".04" data-w0="0" data-w="646" data-dur=".5" data-sfx-end="ka"></div>
+    <div class="vs" data-a="against" data-sfx="shing"></div>
+    <div class="hit dark" style="left:690px;top:330px;font-size:150px;rotate:-8deg;z-index:3" data-a="against" data-sfx="ka:-6">VS</div>
+    <div class="tag ours" style="left:1010px;top:120px" data-a="against"><span>Kiln</span></div>
+    <div class="hit sun" style="left:1000px;top:190px;font-size:250px;rotate:-3deg" data-a="two" data-sfx="ka:-6">2</div>
+    <div class="hit" style="left:1180px;top:300px;font-size:110px;rotate:-3deg" data-a="two">min</div>
+    <div class="bar on" style="left:1010px;top:520px" data-a="two" data-w0="0" data-w="34" data-dur=".1"></div>
+    <div class="hit" style="left:930px;top:608px;font-size:112px;rotate:-3deg" data-a="times" data-sfx="ka:-4">19× faster</div>
+  </div>
+
+  <div class="card" id="card-next">
+    <div class="tag" style="left:300px;top:150px"><span>Next time <i lang="ja">次回</i></span></div>
+    <div class="hit sun" style="left:290px;top:216px;font-size:190px">Your build</div>
+    <div class="stroke" style="left:250px;top:425px;width:1150px;height:160px" data-a="command" data-sfx="ka"></div>
+    <div class="hit bare lc" style="left:340px;top:462px;font-size:104px;rotate:-2.9deg" data-a="command">npx kiln init</div>
+    <div class="tag ours" style="left:350px;top:640px" data-a="yours" data-sfx="ka"><span>Out today</span></div>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script src="shonen.js"></script>

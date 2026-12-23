@@ -1,0 +1,12 @@
+{
+  "feel": "An action-show opening at dusk. A painted sky that drifts, heavy white words with an ink line, and every claim thrown like a strike: a wind-up, three frames of ink and white, then colour and fire.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.55, "cfg": 0.45, "tempo": 1.18, "pause": 0.15 },
+  "gaps": { "line": 0.08, "chapter": 0.25 },
+  "hold": 2.5,
+  "fps": 30,
+  "cut": { "picture": "slash", "chapter": "slash" },
+  "reveal": "fade",
+  "camera": "snap",
+  "tail": 1.6,
+  "sound": { "picture": "whip", "chapter": "whip", "db": -13, "hit_db": -9, "music_db": -19 }
+}

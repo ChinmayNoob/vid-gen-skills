@@ -1,0 +1,5 @@
+{ "feel": "A daylit gallery wall. One object raised from the plaster, a label beside it, and light that slowly turns. Nothing hurries; the empty wall is part of the picture.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.3, "cfg": 0.4, "tempo": 1.05, "pause": 0.3 },
+  "gaps": { "line": 0.35, "chapter": 0.7 }, "hold": 7, "fps": 30,
+  "cut": { "picture": "cut", "chapter": "cut" }, "reveal": "fade", "camera": "glide", "tail": 2.4,
+  "sound": { "chapter": "step", "db": -20, "hit_db": -9, "music_db": -28 } }

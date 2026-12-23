@@ -1,0 +1,11 @@
+{ "music": { "file": "sfx/tune.wav", "db": -18, "drop": ["02"] },
+  "lines": [
+  { "id": "01", "beat": "start", "say": "Last year, twelve hundred teams used Tally.", "cap": "Last year, 1,200 teams used Tally.", "pause": 0.2, "v": { "type": "card", "card": "run" } },
+  { "id": "02", "beat": "signup", "say": "Sign-up took five steps, and most people quit at the third.", "pause": 0.3, "v": { "type": "card", "card": "signup" } },
+  { "id": "03", "beat": "signup", "say": "So we cut it to one.", "pause": 0.4, "v": { "type": "card", "card": "signup" } },
+  { "id": "04", "beat": "signup", "say": "Now four in five finish.", "pause": 0.4, "v": { "type": "card", "card": "signup" } },
+  { "id": "05", "beat": "climb", "say": "By spring, twenty-nine hundred teams.", "cap": "By spring, 2,900 teams.", "pause": 0.2, "v": { "type": "card", "card": "run" } },
+  { "id": "06", "beat": "climb", "say": "By autumn, fifty-six hundred.", "cap": "By autumn, 5,600.", "pause": 0.4, "v": { "type": "card", "card": "run" } },
+  { "id": "07", "beat": "climb", "say": "And this week, ten thousand.", "cap": "And this week, 10,000.", "pause": 1.0, "v": { "type": "card", "card": "run" } },
+  { "id": "08", "beat": "climb", "say": "Level two starts today.", "v": { "type": "card", "card": "run" } }
+] }

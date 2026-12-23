@@ -10,6 +10,10 @@ A style is a folder with two files: `style.json` (pace, cuts, camera, sound) and
 | `vox` | a paper collage on one engraved board the camera flies across: Caslon, one yellow, marker ink, halftone cut-outs, ransom-note numbers, every piece slapped down and wobbling | opt-in, for a story: how something came to be, a journey through the product, a history, a route. Not a screen walkthrough (see below) |
 | `ember` | a machine in a dark room: one glowing red on black, huge condensed serif words, every landing a thud and a kick of the frame, scenes that rush through each other | opt-in, for a launch, a benchmark, a big claim with numbers. Not yet used on a finished video (see below) |
 | `terminal` | one dark sheet of forty columns written by one lime cursor: commands are typed, output prints and goes quiet, the camera closes in on the number that matters. Poster-sized type, no window | opt-in, for a command-line tool, an API, a build, an agent. Not yet used on a finished video (see below) |
+| `shonen` | an action-anime opening at dusk: a painted sky that drifts, heavy white italics with an ink line, brush strokes, a versus split, and one strike in ink, white and fire | opt-in, for a launch, a before and after, a milestone. Takes the user's own pictures. Not yet used on a finished video (see below) |
+| `blueprint` | a drafting sheet: one isometric box that draws itself, comes apart along its axis and gets measured, in white ink with one red pencil | opt-in, for architecture and "how it works" with two to four parts. Not yet used on a finished video (see below) |
+| `arcade` | a small robot climbs platforms that are the real numbers while the score counts; five colours, everything in steps, captions in a talking box | opt-in, for growth and adoption. Not yet used on a finished video (see below) |
+| `museum` | a daylit plaster wall that pushes words and numbers out of itself, a wall label that carries the narration, light that slowly turns | opt-in, for a name, a launch, one before and after. Quiet and slow. Not yet used on a finished video (see below) |
 
 ## The dials
 
@@ -56,6 +60,14 @@ Copy the nearest `look.css` and set its tokens. Text reads at 4.5:1 or better on
 ## Terminal
 
 `terminal` is opt-in: choose it when the proof is text (a command, its output, a diff) and not a screen. Its `kit/` brings `terminal.js` (typing, streams, diffs, the zoom, the cursor), dry key and beep sounds with the script that draws them (`sfx_terminal.py`), Martian Mono, and an example session. Read [terminal/STORY.md](terminal/STORY.md) before the beat table. The narration shows as a `#` comment, so `cap` has room for two rows of 38 letters.
+
+## Shonen
+
+`shonen` is opt-in: choose it when the user wants anime energy and has one number worth a strike. Asked for on 23 Dec 2026 as "something anime related"; everything in it is original, and it stays that way. Its `kit/` brings `shonen.js` (sky, lines, brush, flames, impact frame, versus, the picture slot), drum and wood sounds with the script that draws them (`sfx_shonen.py`), Kanit, a small cut of Dela Gothic One, and an example episode. Read [shonen/STORY.md](shonen/STORY.md) before the beat table.
+
+## Blueprint, arcade, museum
+
+Three opt-in styles, designed together on 23 Dec 2026, each the opposite of a cliche: a blueprint with no grid or glow, an arcade with no neon, a gallery with no spotlight. Each brings its own runtime, sounds with the script that draws them, fonts and an example scene in `kit/`, and fills the whole frame with the caption built into the picture (title block, talking box, wall label). Read [blueprint/STORY.md](blueprint/STORY.md), [arcade/STORY.md](arcade/STORY.md) or [museum/STORY.md](museum/STORY.md) before the beat table.
 
 ## What the user has turned down
 

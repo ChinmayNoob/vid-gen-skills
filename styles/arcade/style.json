@@ -1,0 +1,5 @@
+{ "feel": "The metric is the score and the chart is the level. Chunky pixels on a dusk field, five colours, everything stepped. A small robot climbs the real numbers and the counter keeps up. Playful, never loud.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.5, "cfg": 0.45, "tempo": 1.2, "pause": 0.15 },
+  "gaps": { "line": 0.08, "chapter": 0.25 }, "hold": 2.5, "fps": 30, "twos": true,
+  "cut": { "picture": "cut", "chapter": "cut" }, "reveal": "fade", "camera": "snap", "tail": 1.6,
+  "sound": { "db": -16, "hit_db": -6, "music_db": -18 } }

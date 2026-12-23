@@ -1,0 +1,38 @@
+/* Arcade: the metric is the score, the chart is the level. Five colours, one font, one grid: everything sits on 5 px and moves in steps, 15 drawings a second.
+   arcade.js draws the score line, the talking box (from `cap`), the platforms, the robot and the level-up. Gold (--acc) is ours and now; red (--bad) is before or lost.
+   On the card:  data-hud="TEAMS" data-level="LEVEL 1" data-unit="140" (how many of the metric one 5 px step stands for)
+   Pieces:
+     .plat    <i class="plat" id="p2" data-n="2900" style="left:470px;width:300px">: a platform as tall as its number; an outline with a gem until the robot lands
+     .bot     <i class="bot" data-on="p1">: where the robot stands first. .hop <i class="hop" data-to="p2" data-a="word" data-dur=".5">: it jumps there; the score and "+1,700" follow
+     .steps   data-n blocks, 1 to n; on the cue all but data-keep go out, from the right. The robot can stand on them: data-on="<id>-3"
+     .meter   data-n segments, data-from full; on the cue it fills to data-to. data-lab is its name
+     .banner  <b>LEVEL UP</b><span>..</span><small>..</small>: once a video. data-level is what the corner says afterwards
+     .px      any text; .x2 .x3 .x4 for 80, 120, 160 px (40 otherwise); .dim .gold .bad */
+@font-face { font-family:"Press Start 2P"; src:url(fonts/press-start-2p.ttf); }
+:root { --bg:#10242b; --bg2:#1d3d43; --ink:#f4ecd0; --dim:#8fb0a6; --acc:#f5b83d; --bad:#ee6146; --bar:var(--bg2); --bar-on:var(--acc); --line:10px; --frame-radius:0; --font:"Press Start 2P",monospace; --head-stretch:100%; --head-weight:400; }
+html, body { -webkit-font-smoothing:none; font-variant-ligatures:none; }
+#stage:not(.shot) { left:160px; top:90px; transform:scale(1.2); } #stage:not(.shot) ~ #cap { display:none; }
+#spot { outline-color:var(--acc); border-radius:0; }
+#stage canvas { position:absolute; image-rendering:pixelated; }
+
+.px, #hud > *, .plat .lab, .meter > *, .banner > *, .steps > *, .plus { position:absolute; white-space:pre; font:40px/1 "Press Start 2P", monospace; font-variant-ligatures:none; }
+/* the field colour behind text keeps stars out of the letters */
+.px, .banner > *, .meter > small, .meter > b { background:var(--bg); box-shadow:0 0 0 10px var(--bg); }
+.px.x2 { font-size:80px; } .px.x3 { font-size:120px; } .px.x4 { font-size:160px; }
+.px.dim { color:var(--dim); } .gold { color:var(--acc); } .bad { color:var(--bad); } .accent { background:none; padding:0; color:var(--acc); }
+
+#hud { position:absolute; inset:0; } #hud small { left:40px; top:40px; color:var(--dim); } #hud b { left:40px; top:90px; font-size:80px; } #hud i { right:40px; top:40px; color:var(--dim); } #hud b.gold { color:var(--acc); }
+#ground { position:absolute; left:0; right:0; top:620px; height:10px; background:var(--bg2); }
+#dlg { position:absolute; left:40px; top:710px; width:1520px; height:150px; border:10px solid var(--ink); background:var(--bg); padding:20px 30px; white-space:pre; font:40px/50px "Press Start 2P", monospace; font-variant-ligatures:none; }
+#dlg::before { content:""; position:absolute; inset:5px; border:5px solid var(--bg2); }
+#dlg i { position:absolute; right:20px; bottom:20px; width:30px; height:15px; background:linear-gradient(var(--acc) 0 0) 0 0/30px 5px no-repeat, linear-gradient(var(--acc) 0 0) 5px 5px/20px 5px no-repeat, linear-gradient(var(--acc) 0 0) 10px 10px/10px 5px no-repeat; }
+
+.plat { position:absolute; top:0; height:0; } .plat .body { position:absolute; left:0; right:0; background:var(--bg) var(--dither); border-top:10px solid var(--ink); }
+.plat .body::after { content:""; position:absolute; inset:0; border:5px solid var(--bg2); border-width:0 5px; }
+.plat.ghost .body { background:var(--bg); border-top-color:var(--bg2); } .plat.on .body { border-top-color:var(--acc); }
+.plat .lab { left:-50px; right:-50px; top:645px; text-align:center; color:var(--dim); } .plat.on .lab { color:var(--acc); } .plat.ghost .lab { visibility:hidden; }
+.bot { position:absolute; width:140px; height:150px; z-index:3; } .plus { color:var(--acc); z-index:4; }
+.steps { position:absolute; } .steps > * { top:0; width:160px; height:150px; border:10px solid var(--ink); background:var(--bg) var(--dither); font-size:80px; line-height:140px; text-align:center; text-indent:5px; }
+.steps > .x { border-color:var(--bg2); color:var(--bg2); background:var(--bg); }
+.meter { position:absolute; } .meter small { left:0; top:0; color:var(--dim); } .meter b { left:0; top:55px; font-size:80px; } .meter i { top:155px; width:70px; height:40px; background:var(--ink); } .meter i.x { background:none; border:5px solid var(--bad); } .meter i.gold { background:var(--acc); }
+.banner { position:absolute; } .banner b { left:0; top:0; font-size:120px; color:var(--acc); } .banner span { left:5px; top:145px; } .banner small { left:5px; top:200px; color:var(--dim); }

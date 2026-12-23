@@ -1,0 +1,10 @@
+{ "music": { "file": "sfx/tone.wav", "db": -28 },
+  "lines": [
+  { "id": "01", "beat": "name", "say": "This is Folio.", "pause": 0.6, "v": { "type": "card", "card": "name" } },
+  { "id": "02", "beat": "pages", "say": "A contract used to be forty pages.", "cap": "A contract used to be 40 pages.", "pause": 0.3, "v": { "type": "card", "card": "pages" } },
+  { "id": "03", "beat": "pages", "say": "Now it is one file.", "pause": 0.5, "v": { "type": "card", "card": "pages" } },
+  { "id": "04", "beat": "time", "say": "Signing used to take three weeks.", "pause": 0.6, "v": { "type": "card", "card": "time" } },
+  { "id": "05", "beat": "time", "say": "Now it takes three days.", "pause": 1.0, "v": { "type": "card", "card": "time" } },
+  { "id": "06", "beat": "seven", "say": "That is seven times faster.", "cap": "That is 7 times faster.", "pause": 1.0, "v": { "type": "card", "card": "seven" } },
+  { "id": "07", "beat": "open", "say": "Folio is open today.", "v": { "type": "card", "card": "open" } }
+] }

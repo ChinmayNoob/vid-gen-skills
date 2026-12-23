@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- "Harbor" is invented for this example, and so are its numbers. They still add up: (940 x 12 + 60 x 240) / 1000 = 25.7 ms, and 240 / 26 = 9.2. -->
+  <div class="card" id="card-harbor"><div class="sheet" data-o="390 500" data-name="Harbor" data-units="ms" data-px="2.5">
+    <i class="part thin" id="api" data-box="40 -470 0 180 150 170" data-a="sits" data-dur=".9" data-sfx="pen" data-u="03"></i>
+    <i class="axis" data-line="130 0 66 130 -320 66" data-a="front" data-u="03"></i>
+    <i class="part" id="link"   data-box="0 0 0 260 200 44"  data-top="port"></i>
+    <i class="part" id="cache"  data-box="0 0 44 260 200 44" data-top="cells" data-lift="106"></i>
+    <i class="part" id="router" data-box="0 0 88 260 200 44" data-top="slots" data-lift="212"></i>
+    <i class="seams" data-l="02" data-a="one"></i>
+    <i class="pull" data-l="03" data-a="apart" data-dur=".9" data-sfx="slide" data-sfx-end="seat"></i>
+
+    <div class="title" style="left:96px;top:96px" data-u="02">Harbor</div>
+    <div class="sub" style="left:100px;top:192px" data-u="02">Edge cache</div>
+    <div class="sub" style="left:1026px;top:300px" data-a="api" data-u="03">Your API</div>
+
+    <i class="call" data-of="router" data-n="1" data-xy="840 130" data-note="reads the request" data-l="04" data-a="router" data-sfx="tick">Router</i>
+    <i class="flow" data-of="cache" data-dir="down" data-text="1,000" data-l="04" data-a="reads" data-dur=".7" data-sfx="mark" data-u="06"></i>
+
+    <i class="call" data-of="cache" data-n="2" data-xy="840 300" data-l="05" data-a="cache" data-sfx="tick">Cache</i>
+    <i class="hot" data-of="cache" data-fill=".94" data-l="05" data-a="cache" data-u="06"></i>
+    <i class="flow" data-of="cache" data-dir="turn" data-text="940" data-l="05" data-a="answers" data-dur=".7" data-sfx="mark" data-u="06"></i>
+    <i class="dim" data-v="12" data-xy="886 382" data-note="940 of 1,000" data-l="05" data-a="twelve" data-dur=".35" data-sfx-end="tick"></i>
+
+    <i class="flow" data-of="cache" data-dir="on" data-to="link" data-text="60" data-l="06" data-a="sixty" data-dur=".4" data-sfx="mark" data-u="06"></i>
+    <i class="call" data-of="link" data-n="3" data-xy="840 470" data-l="06" data-a="down" data-sfx="tick">To your API</i>
+    <i class="dim" data-v="240" data-xy="886 552" data-note="60 of 1,000" data-l="06" data-a="two" data-dur=".7" data-sfx-end="tick"></i>
+
+    <i class="dim on" data-v="26" data-xy="886 690" data-note="average" data-l="07" data-a="average" data-dur=".5" data-sfx="mark" data-sfx-end="tick:-3"></i>
+
+    <i class="pull" data-to="0" data-l="08" data-a="box" data-dur=".5" data-sfx-end="seat:-3"></i>
+    <div class="title accent" style="left:96px;top:96px" data-l="08" data-a="nine" data-sfx="mark">9× faster</div>
+  </div></div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script src="blueprint.js"></script>

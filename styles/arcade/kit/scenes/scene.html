@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- "Tally" is invented for this example, and so are its numbers. They still add up: 1,700 + 2,700 + 4,400 = 8,800 = 10,000 - 1,200. -->
+  <div class="card" id="card-run" data-hud="TEAMS" data-level="LEVEL 1" data-unit="142">
+    <div class="px x4" style="left:560px;top:250px" data-u="01">TALLY</div>
+    <div class="px dim" style="left:565px;top:430px" data-u="01">ONE YEAR, FOUR JUMPS</div>
+    <i class="plat" id="p1" data-n="1200" style="left:110px;width:300px"></i>
+    <i class="plat" id="p2" data-n="2900" style="left:470px;width:300px" data-l="05"></i>
+    <i class="plat" id="p3" data-n="5600" style="left:830px;width:300px" data-l="05"></i>
+    <i class="plat" id="p4" data-n="10000" style="left:1190px;width:300px" data-l="05"></i>
+    <i class="bot" data-on="p1"></i>
+    <i class="hop" data-to="p2" data-l="05" data-a="spring" data-dur=".5" data-sfx="jump" data-sfx-end="land gem"></i>
+    <i class="hop" data-to="p3" data-l="06" data-a="autumn" data-dur=".5" data-sfx="jump" data-sfx-end="land gem"></i>
+    <i class="hop" data-to="p4" data-l="07" data-a="week" data-dur=".5" data-sfx="jump" data-sfx-end="land"></i>
+    <div class="banner" style="left:110px;top:225px" data-l="07" data-a="thousand" data-level="LEVEL 2" data-sfx="levelup:-3"><b>LEVEL UP</b><span>+8,800 TEAMS</span><small>IN ONE YEAR</small></div>
+  </div>
+
+  <div class="card" id="card-signup" data-hud="TEAMS" data-level="LEVEL 1">
+    <div class="px dim" style="left:110px;top:225px">SIGN-UP</div>
+    <div class="steps" id="s" data-n="5" data-keep="1" style="left:110px;top:470px" data-l="03" data-a="one" data-sfx="cut"></div>
+    <i class="bot" data-on="s-3"></i>
+    <i class="hop" data-to="s-1" data-l="03" data-a="one" data-dur=".45" data-sfx-end="land"></i>
+    <div class="px bad" style="left:675px;top:405px" data-a="quit" data-u="02" data-sfx="blip">QUIT</div>
+    <div class="meter" data-lab="FINISH" data-n="5" data-from="2" data-to="4" style="left:1110px;top:425px" data-l="04" data-a="four" data-dur=".35" data-sfx-end="count"></div>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script src="arcade.js"></script>

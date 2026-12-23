@@ -1,0 +1,12 @@
+{ "music": { "file": "sfx/bed.wav", "db": -19, "drop": ["06"] },
+  "lines": [
+  { "id": "01", "beat": "open", "say": "This is Kiln: the build that never waits.", "cap": "This is Kiln: the build that *never waits*.", "pause": 0.3, "v": { "type": "card", "card": "title" } },
+  { "id": "02", "beat": "rival", "say": "Every push used to cost us thirty-eight minutes.", "cap": "Every push used to cost us *38 minutes*.", "pause": 0.3, "v": { "type": "card", "card": "rival" } },
+  { "id": "03", "beat": "turn", "say": "So Kiln rebuilds only what changed.", "cap": "So Kiln rebuilds only *what changed*.", "pause": 0.3, "v": { "type": "card", "card": "turn" } },
+  { "id": "04", "beat": "count", "say": "A push touched nine packages out of four hundred and twelve.", "cap": "A push touched *9* packages out of 412.", "v": { "type": "card", "card": "count" } },
+  { "id": "05", "beat": "count", "say": "So four hundred and three came straight from the cache.", "cap": "So *403* came straight from the cache.", "pause": 0.5, "v": { "type": "card", "card": "count" } },
+  { "id": "06", "beat": "strike", "say": "Same repo. Same laptop.", "pause": 0.5, "v": { "type": "card", "card": "calm" } },
+  { "id": "07", "beat": "strike", "say": "Two minutes.", "cap": "*Two minutes.*", "pause": 1.1, "cut": "cut", "v": { "type": "card", "card": "strike" } },
+  { "id": "08", "beat": "versus", "say": "Thirty-eight against two: nineteen times faster.", "cap": "38 against 2: *19 times* faster.", "pause": 0.5, "v": { "type": "card", "card": "versus" } },
+  { "id": "09", "beat": "next", "say": "One command, and the next build is yours.", "cap": "One command, and the next build is *yours*.", "v": { "type": "card", "card": "next" } }
+] }

@@ -1,0 +1,26 @@
+/* Museum: a daylit plaster wall. The wall makes the objects: a word, a number or a flat shape pushes out of it, or is cut into it. One lamp (museum.js) lights them all and slowly turns.
+   The narration is the wall label, made from `cap`; the counter counts the cards. Red (--acc) is one dot, on the last card.
+   On the card: data-note="Median, 412 contracts<br>January to June 2026" is the small print under the label: the source of the number. data-note-l="07" holds it back until that line.
+   Pieces (keep them between x 150 and 1010, middle near y 430):
+     .relief  <div class="relief" style="left:190px;top:230px;font-size:330px" data-a="word">Folio</div>   text of 120 px or more, or an inline <svg> of flat shapes. Rises over data-dur (1.2 s); no cue: already there
+              data-down="05:days" sinks it back into the wall on that word (of that line)
+     .cut     is carved instead: before, absent. data-out="05:days" pushes the same shape out of its own hollow
+     .stack   data-n sheets of paper, data-down leaves only the top one
+     .dot     the red dot by the label, on its cue. Once a video */
+@font-face { font-family:Gloock; src:url(fonts/gloock.ttf); font-weight:100 900; }
+@font-face { font-family:"Hanken Grotesk"; src:url(fonts/hanken-grotesk.ttf); font-weight:100 900; }
+:root { --bg:#e7e1d6; --ink:#24211d; --dim:#57514a; --acc:#b3261e; --bar:rgba(36,33,29,.18); --bar-on:var(--ink); --line:2px; --frame-radius:2px; --font:"Hanken Grotesk",sans-serif; --head-stretch:100%; --head-weight:400; }
+h1, h2 { font-family:Gloock; }
+#stage:not(.shot) { left:160px; top:90px; transform:scale(calc(1.2 * var(--push, 1))); transform-origin:38% 48%; overflow:visible; } #stage:not(.shot) ~ #cap { display:none; } body { overflow:hidden; } #spot { outline-color:var(--acc); }
+#wall { position:absolute; inset:0; background:
+  radial-gradient(ellipse 60% 75% at var(--lx, 38%) 38%, rgba(255,252,244,.95), rgba(255,252,244,0) 70%),
+  linear-gradient(180deg, rgba(60,50,38,.10), rgba(60,50,38,0) 30%, rgba(60,50,38,0) 70%, rgba(60,50,38,.16)); }
+#grain { position:absolute; inset:0; width:1920px; height:1080px; opacity:.35; mix-blend-mode:multiply; pointer-events:none; }      /* without it the wall shows bands once it is compressed */
+
+.relief { position:absolute; white-space:nowrap; font-family:Gloock; line-height:1; letter-spacing:-.018em; color:#e9e3d8; fill:#e9e3d8; } .relief.cut { color:#ddd6c9; fill:#ddd6c9; } .relief svg { display:block; overflow:visible; }
+.stack { position:absolute; } .stack svg { position:absolute; overflow:visible; fill:#e9e3d8; }
+#label { position:absolute; left:1308px; top:672px; width:400px; transform:scale(1.2); transform-origin:0 0; }
+#label::before { content:""; position:absolute; left:-28px; top:0; bottom:4px; width:2px; background:var(--ink); opacity:.8; }
+#label small { display:block; font:600 20px/1 "Hanken Grotesk"; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:14px; } #label b { display:block; font:400 52px/1.06 Gloock; letter-spacing:-.01em; text-wrap:balance; } #label p { font:500 26px/1.3 "Hanken Grotesk"; color:var(--dim); margin-top:14px; min-height:68px; }
+#label i { position:absolute; left:-72px; top:-3px; width:26px; height:26px; border-radius:50%; background:var(--acc); box-shadow:0 1px 2px rgba(60,20,10,.35), inset 0 -2px 3px rgba(0,0,0,.18); }
+.accent { background:none; color:var(--acc); padding:0; }

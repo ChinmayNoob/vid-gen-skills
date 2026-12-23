@@ -1,0 +1,10 @@
+{ "lines": [
+  { "id": "01", "beat": "harbor", "say": "This is Harbor. It sits in front of your API.", "pause": 0.2, "v": { "type": "card", "card": "harbor" } },
+  { "id": "02", "beat": "harbor", "say": "From outside, it is one box.", "pause": 0.2, "v": { "type": "card", "card": "harbor" } },
+  { "id": "03", "beat": "harbor", "say": "So pull it apart.", "pause": 0.8, "v": { "type": "card", "card": "harbor" } },
+  { "id": "04", "beat": "harbor", "say": "On top, a router reads the request.", "pause": 0.4, "v": { "type": "card", "card": "harbor" } },
+  { "id": "05", "beat": "harbor", "say": "In the middle, a cache answers nine hundred and forty of every thousand, in twelve milliseconds.", "cap": "In the middle, a cache answers 940 of every 1,000, in 12 ms.", "pause": 0.3, "v": { "type": "card", "card": "harbor" } },
+  { "id": "06", "beat": "harbor", "say": "Only sixty go down to your API, at two hundred and forty.", "cap": "Only 60 go down to your API, at 240 ms.", "pause": 0.6, "v": { "type": "card", "card": "harbor" } },
+  { "id": "07", "beat": "harbor", "say": "So the average answer takes twenty-six milliseconds.", "cap": "So the average answer takes 26 ms.", "pause": 0.5, "v": { "type": "card", "card": "harbor" } },
+  { "id": "08", "beat": "harbor", "say": "One box, about nine times faster.", "v": { "type": "card", "card": "harbor" } }
+] }

@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- "Folio" is invented for this example, and so are its numbers. They still add up: 8 sheets stand for 40 pages, 5 each; 21 days / 3 days = 7. -->
+  <div class="card" id="card-name" data-note="Folio, 2026<br>A contract in one file">
+    <div class="relief" style="left:190px;top:240px;font-size:330px">Folio</div>
+  </div>
+
+  <div class="card" id="card-pages" data-note="Eight sheets,<br>five pages to a sheet">
+    <div class="stack" style="left:430px;top:170px" data-n="8" data-a="forty" data-down="03:one" data-sfx="note"></div>
+  </div>
+
+  <div class="card" id="card-time" data-note="Median, 412 contracts<br>January to June 2026">
+    <div class="relief cut" style="left:215px;top:95px;font-size:560px" data-a="three" data-out="05:three" data-sfx="note">3</div>
+    <div class="relief cut" style="left:560px;top:432px;font-size:140px" data-a="weeks" data-down="05:three">weeks</div>
+    <div class="relief" style="left:560px;top:432px;font-size:140px" data-l="05" data-a="days" data-sfx="note low">days</div>
+  </div>
+
+  <div class="card" id="card-seven" data-note="21 days before,<br>3 days now">
+    <div class="relief" style="left:215px;top:95px;font-size:560px" data-a="seven" data-sfx="note">7</div>
+    <div class="relief" style="left:560px;top:432px;font-size:140px" data-a="times">times</div>
+  </div>
+
+  <div class="card" id="card-open" data-note="folio.example<br>First ten contracts free">
+    <div class="relief" style="left:190px;top:240px;font-size:330px">Folio</div>
+    <i class="dot" data-a="today" data-sfx="pin note low"></i>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>
+<script src="museum.js"></script>

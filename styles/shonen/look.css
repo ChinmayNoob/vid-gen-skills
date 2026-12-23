@@ -1,0 +1,51 @@
+/* Shonen: a painted dusk sky that never stops drifting, white italic type with a thick ink line, and one strike. Kanit (display, captions) and a small cut of Dela Gothic One (both OFL).
+   Sun (--sun) is ours and the word that matters; white is neutral or theirs. Fire is only ever the bottom of the sun gradient and the outer flame.
+   Pieces for scene.html (all take data-a / data-l / data-sfx; shonen.js draws the painted ones on a canvas under the type):
+     .card            data-mood="rival" goes dark with ink lines closing in; "calm" is bare sky
+     .hit             the display type, thrown in at its cue; size it inline (400 for a number, 196 for a title). .hit.sun is the accent, .hit.dark the VS
+                      data-sfx="rise don" makes it the strike: wind-up, 3 frames of ink and white (data-fx="ドン" adds the sound word), then white lines
+     .tag > span      a slanted ink label. .tag.ours is white with ink letters
+     .ep              data-n="1": the episode tag and its number down the right edge. There from the first frame
+     .stroke          a brush stroke as wide and high as the element, for type to sit on
+     .aura            flames standing behind the type; left and width say where
+     .vs              the frame splits on a diagonal: the dark side is theirs, the hot side ours
+     .bar             data-w0 / data-w; white is theirs, .bar.on ours, .bar.on.hatch a share of it
+     .jp              sound lettering; data-dur is how long it stays
+     .art             the picture slot (see STORY.md): .cutin a slanted band, .still the whole frame, .cel a cut-out with a clear background */
+@font-face { font-family:Kanit; src:url(fonts/kanit-black-italic.ttf); font-weight:900; font-style:italic; }
+@font-face { font-family:Kanit; src:url(fonts/kanit-bold-italic.ttf); font-weight:700; font-style:italic; }
+@font-face { font-family:Dela; src:url(fonts/dela-gothic-subset.ttf); }
+:root { --bg:#101326; --ink:#fffaf0; --line-ink:#101326; --white:#fffaf0; --sun:#ffc928; --fire:#ff6a1c; --dim:#fffaf0; --bar:var(--white); --bar-on:var(--sun);
+  --font:Kanit, sans-serif; --head-weight:900; --head-stretch:100%; --line:4px; --frame-radius:0px; --shx:0px; --shy:0px; --zoom:1; /* shonen.js drives the last three */ }
+html, body { background:var(--bg); font-style:italic; font-weight:700; }
+#sky, #slash { position:absolute; left:0; top:0; width:1920px; height:1080px; } #slash { z-index:8; pointer-events:none; }
+#stage { overflow:visible; }
+#stage:not(.shot) { left:160px; top:90px; transform:translate(var(--shx), var(--shy)) scale(calc(1.2 * var(--zoom))); }
+#stage.shot { top:20px; transform:scale(.94); transform-origin:50% 0; overflow:hidden; outline:4px solid var(--white); box-shadow:0 0 0 12px var(--line-ink); }
+#spot { outline-color:var(--sun); } #flash { display:none; }
+#cap { left:0; top:auto; bottom:54px; width:1920px; height:auto; display:block; z-index:12; padding:0 220px; font:italic 700 50px/1.18 Kanit; letter-spacing:.02em; word-spacing:.16em; color:var(--white); -webkit-text-stroke:9px var(--line-ink); paint-order:stroke fill; }
+#cap b { color:var(--sun); font-weight:700; }
+#speed { z-index:12; }
+
+h1, h2, .hit { font-family:Kanit; font-style:italic; font-weight:900; text-transform:uppercase; white-space:nowrap; letter-spacing:-.01em; line-height:.86; color:var(--white); -webkit-text-stroke:.085em var(--line-ink); paint-order:stroke fill; text-shadow:.045em .05em 0 var(--line-ink); }
+.hit { position:absolute; transform-origin:0 100%; rotate:-4deg; font-size:196px; }
+.hit::after { content:attr(data-t); position:absolute; left:-.3em; top:-.2em; padding:.2em .3em; -webkit-text-stroke:0; text-shadow:none; }
+.hit.sun::after { background:linear-gradient(#fff3a6 18%, var(--sun) 46%, var(--fire) 80%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hit.dark { color:var(--line-ink); -webkit-text-stroke-color:var(--white); text-shadow:none; }
+.hit.lc { text-transform:none; } .hit.bare { -webkit-text-stroke:0; text-shadow:none; } .hit.bare::after { display:none; }
+.tag { position:absolute; font-size:34px; line-height:1; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; background:var(--line-ink); color:var(--white); padding:10px 22px 9px; transform:skewX(-12deg); }
+.tag > span { display:inline-block; transform:skewX(12deg); } .tag.ours { background:var(--white); color:var(--line-ink); } .tag i { margin-left:.5em; }
+.lab, .t, .s { letter-spacing:.06em; white-space:nowrap; } .lab { position:absolute; font-size:40px; line-height:1; text-transform:uppercase; letter-spacing:.12em; }
+[lang=ja] { font-family:Dela; font-style:normal; font-weight:400; }
+.jp { position:absolute; font-size:250px; line-height:1; white-space:nowrap; color:var(--sun); -webkit-text-stroke:14px var(--line-ink); paint-order:stroke fill; rotate:9deg; }
+.jp.calm { font-size:60px; color:var(--white); -webkit-text-stroke-width:9px; rotate:0deg; letter-spacing:.3em; }
+.ep { position:absolute; inset:0; } .ep .no { position:absolute; right:84px; top:76px; font-size:54px; writing-mode:vertical-rl; text-orientation:upright; letter-spacing:.08em; -webkit-text-stroke:10px var(--line-ink); paint-order:stroke fill; }
+.bar { height:44px; outline:7px solid var(--line-ink); transform:skewX(-12deg); } .bar.hatch { background:repeating-linear-gradient(90deg, var(--sun) 0 14px, #ffe38a 14px 20px); }
+.stroke, .aura, .vs, .art { position:absolute; } .art img { display:none; }
+/* the impact frame: one word, white, on ink */
+.impact > * { visibility:hidden; } .impact .now, .impact .fx { visibility:visible; } .impact .now { -webkit-text-stroke:0; text-shadow:none !important; color:var(--white); } .impact .now::after { display:none; }
+.fx { display:none; } .impact .fx { display:block; left:1040px; top:60px; }
+
+.accent { background:none; padding:0; color:var(--sun); -webkit-text-stroke:.085em var(--line-ink); paint-order:stroke fill; }
+.node { border:0; border-radius:0; outline:7px solid var(--line-ink); background:var(--white); color:var(--line-ink); transform:skewX(-6deg); } .node.on { background:var(--sun); color:var(--line-ink); } .node small { color:inherit; }
+svg.wires path { stroke:var(--line-ink); stroke-width:9; }

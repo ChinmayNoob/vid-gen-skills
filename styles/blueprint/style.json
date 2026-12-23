@@ -1,0 +1,5 @@
+{ "feel": "One drafting sheet. A single isometric assembly draws itself, comes apart along its axis and gets measured. White ink for the thing, one red pencil for the point. Exact and unhurried; nothing glows.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.35, "cfg": 0.45, "tempo": 1.15, "pause": 0.18 },
+  "gaps": { "line": 0.12, "chapter": 0.4 }, "hold": 3.5, "fps": 30,
+  "cut": { "picture": "cut", "chapter": "fade" }, "reveal": "fade", "camera": "glide", "tail": 1.6,
+  "sound": { "chapter": "page", "db": -14, "hit_db": -8, "music_db": -24 } }
