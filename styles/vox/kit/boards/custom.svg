@@ -1,0 +1,8 @@
+<!-- drawn on the spot: growth as a mountain to climb, in the engraved vocabulary -->
+<path d="M0 3400 L900 2900 L1500 3050 L2600 2000 L3100 2250 L4300 900 L4800 1250 L5600 700 L6400 1500 L6400 3600 L0 3600 Z" class="e-hatch"/>
+<path d="M0 3400 L900 2900 L1500 3050 L2600 2000 L3100 2250 L4300 900 L4800 1250 L5600 700 L6400 1500" class="e" style="stroke-width:6px"/>
+<path d="M2600 2000 L2750 2400 L2500 2600 M4300 900 L4450 1300 L4200 1500 M5600 700 L5750 1050" class="e-thin"/>
+<path id="trail" d="M300 3300 C 900 3000, 1400 3000, 1900 2700 S 2700 2100, 3100 2200 S 4000 1100, 4300 950 S 5200 900, 5600 720" class="e-thin e-dash"/>
+<path d="M5600 700 V 380" class="e"/><path d="M5600 380 L5900 460 L5600 540 Z" class="e-yel"/>
+<text x="1000" y="3250" class="e-label" style="font-size:70px;letter-spacing:12px">BASE CAMP</text>
+<text x="5600" y="300" class="e-label" style="font-size:70px;letter-spacing:12px">SUMMIT</text>

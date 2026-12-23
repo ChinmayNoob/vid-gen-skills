@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- statement: the first frame already says what this is -->
+  <div class="card" id="card-hook">
+    <div class="kicker">How it works</div>
+    <h1 class="abs" style="left:90px;top:250px">One sentence,<br>one picture</h1>
+    <div class="abs t dim" style="left:94px;top:590px" data-a="picture">cut to the length of your voice</div>
+  </div>
+
+  <!-- diagram: each node arrives on the word that names it -->
+  <div class="card" id="card-chain">
+    <div class="kicker">How it works</div>
+    <h2 class="abs" style="left:90px;top:50px">The voice decides the timing</h2>
+    <svg class="wires"><path d="M470 450 H630" data-a="reads"/><path d="M970 450 H1130" data-a="cut"/></svg>
+    <div class="node" style="left:130px;top:350px;width:340px;height:200px" data-a="write">Line<small>one spoken sentence</small></div>
+    <div class="node on" style="left:630px;top:350px;width:340px;height:200px" data-a="reads">Voice<small>sets the length</small></div>
+    <div class="node" style="left:1130px;top:350px;width:340px;height:200px" data-a="cut">Picture<small>cut to fit</small></div>
+  </div>
+
+  <!-- comparison: both bars share a left edge and a scale, so the change is the only thing that moves -->
+  <div class="card" id="card-pace">
+    <div class="kicker">How it works</div>
+    <h2 class="abs" style="left:90px;top:50px">The style sets the pace</h2>
+    <div class="abs s dim" style="left:90px;top:290px">As generated, 10 s</div>
+    <div class="bar" style="left:90px;top:336px;width:1200px"></div>
+    <div class="abs s dim" style="left:90px;top:480px" data-l="04" data-a="pace">At the style's pace, 8 s</div>
+    <div class="bar on" style="left:90px;top:526px" data-l="04" data-a="pace" data-w0="1200" data-w="960"></div>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="engine.js"></script>

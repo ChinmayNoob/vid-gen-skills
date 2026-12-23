@@ -1,0 +1,14 @@
+{
+  "feel": "A paper collage explainer, as if cut and pasted on one desk: engraved serif type, a single yellow, felt-marker notes and ransom-note numbers. Every piece slaps down on its word and nothing is ever quite still. For a story told to people outside the team: how something came to be, a history, a route on a map.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.5, "cfg": 0.45, "tempo": 1.15, "pause": 0.15 },
+  "gaps": { "line": 0.08, "chapter": 0.3 },
+  "hold": 4,
+  "cut": { "picture": "cut", "chapter": "slide-left" },
+  "reveal": "slap",
+  "twos": true,
+  "boil": 1.5,
+  "ink": 0.4,
+  "camera": "glide",
+  "tail": 1.3,
+  "sound": { "chapter": "whoosh", "db": -20 }
+}

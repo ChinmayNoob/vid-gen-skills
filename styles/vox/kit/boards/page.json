@@ -1,0 +1,6 @@
+{ "size": [6400, 8000], "surface": "page",
+  "page": { "title": "THE DAILY LEDGER", "date": "MONDAY, 21 DECEMBER 2026 · ONE PENNY", "columns": 5 },
+  "blocks": [ { "id": "lead", "col": 0, "span": 3, "y": 900, "h": 1500, "headline": "Invoices now go out on the first of the month", "size": 160 },
+    { "id": "side", "col": 3, "span": 2, "y": 900, "h": 900, "headline": "Late fees, explained", "size": 110 },
+    { "id": "brief", "col": 3, "span": 2, "y": 2100, "h": 700, "headline": "Ledger closes early", "size": 90 } ],
+  "featured": [{ "block": "lead", "line": "01", "word": "<word>" }] }

@@ -1,0 +1,8 @@
+{
+  "lines": [
+    { "id": "01", "beat": "hook", "say": "One sentence in your script becomes one picture on screen.", "cap": "One sentence in your script becomes one picture on screen.", "v": { "type": "card", "card": "hook" } },
+    { "id": "02", "beat": "chain", "say": "You write the line, your cloned voice reads it, and the picture is cut to that voice.", "cap": "You write the line, your cloned voice reads it, and the picture is cut to that voice.", "v": { "type": "card", "card": "chain" }, "sfx": [["click", "write"], ["click", "reads"], ["click", "cut"]] },
+    { "id": "03", "beat": "chain", "say": "But a voice alone can run long.", "cap": "But a voice alone can run long.", "pause": 0.5, "v": { "type": "card", "card": "pace" } },
+    { "id": "04", "beat": "chain", "say": "So the style sets the pace, and the same ten seconds comes down to eight.", "cap": "So the style sets the pace, and the same ten seconds comes down to eight.", "v": { "type": "card", "card": "pace" }, "sfx": [["impact", "eight", -14]] }
+  ]
+}

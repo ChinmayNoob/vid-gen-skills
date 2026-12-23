@@ -1,0 +1,5 @@
+{ "size": [12000, 3200], "surface": "paper", "grid": 100,
+  "timeline": { "y": 1900, "x0": 700, "x1": 11300, "from": 2019, "to": 2026, "step": 1, "minor": 4,
+    "eras": [{ "id": "seed", "from": 2019.5, "to": 2021, "label": "SEED" }, { "id": "beta", "from": 2021.2, "to": 2023, "label": "BETA" }, { "id": "ga", "from": 2023.3, "to": 2026, "label": "GENERALLY AVAILABLE" }] },
+  "featured": [{ "era": "ga", "line": "01", "word": "<word>" }],
+  "labels": [{ "text": "A  SHORT  HISTORY", "at": [6000, 600], "size": 160, "sp": 30 }] }

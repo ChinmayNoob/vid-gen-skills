@@ -1,0 +1,11 @@
+{
+  "feel": "A colleague at their desk showing you what works now. Brisk, dark, plain. The user's house style: approved 17 Dec 2026 at this pace.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.35, "cfg": 0.45, "tempo": 1.2, "pause": 0.15 },
+  "gaps": { "line": 0.08, "chapter": 0.3 },
+  "hold": 6,
+  "cut": { "picture": "cut", "chapter": "cut" },
+  "reveal": "fade",
+  "camera": "glide",
+  "tail": 1.2,
+  "sound": {}
+}

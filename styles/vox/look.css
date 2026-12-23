@@ -1,0 +1,107 @@
+/* Vox: paper collage. One cream board, ink, ONE yellow, beige sheets; nothing else, and never a dark field.
+   Engraved Caslon for headings, Special Elite for paper tags, Permanent Marker for notes, ransom-note letters for the one big number.
+   Cards fill the whole frame (no captions in this style); recordings are pasted on the board with a white scissor edge.
+   STORY.md says how to tell a story with these; scene.html in this style's kit shows every piece in use.
+   Pieces for scene.html (all take data-a / data-l / data-u; inside a .board add .pin and data-at):
+     .board        the engraved board from board.mjs (map, land, machine, timeline, desk, page or your own svg); the line's cam flies over it
+     .sheet        a torn beige sheet, e.g. the title card top left      .grid    a sheet of graph paper
+     .tag          a yellow typed paper tag ("FIG. 01", "BOSTON 1773")  .note    a felt-marker note, written on
+     .ransom       cut-out letters slapped one by one, for the big number
+     .type         typed one letter a frame (put it on a heading)
+     .paint        a block of yellow poster paint, multiplied over what is under it
+     img.prop      a cut-out print: props/*.svg, or any picture, turned to halftone with a white scissor edge
+     svg.ink path  felt-marker ink that draws on its word and boils; .dashed for a route; .arrow adds a head
+   Inside a board's own svg ("svg" in board.json), draw with the .e-* classes at the end of this file. */
+@font-face { font-family:Caslon; src:url(fonts/caslon.ttf); font-weight:400 700; }
+@font-face { font-family:Caslon; src:url(fonts/caslon_i.ttf); font-weight:400 700; font-style:italic; }
+@font-face { font-family:Marker; src:url(fonts/marker.ttf); }
+@font-face { font-family:Elite; src:url(fonts/elite.ttf); }
+@font-face { font-family:Anton; src:url(fonts/anton.ttf); }
+:root { --bg:#efebe3; --ink:#1d1c20; --dim:rgba(29,28,32,.68); --yel:#edbd2e; --beige:#f1ede4; --paperw:#f6f4ee;
+  --mark-bg:var(--yel); --mark-ink:var(--ink); --bar:rgba(29,28,32,.16); --bar-on:var(--yel); --line:3px;
+  --font:Caslon,Georgia,serif; --head-stretch:100%; --head-weight:500; --frame-radius:2px;
+  --shadow:drop-shadow(5px 8px 7px rgba(40,36,30,.3));
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .11 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --specks:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Cg fill='%231d1c20' fill-opacity='.35'%3E%3Ccircle cx='37' cy='61' r='1.2'/%3E%3Ccircle cx='211' cy='19' r='.8'/%3E%3Ccircle cx='402' cy='140' r='1.6'/%3E%3Ccircle cx='590' cy='77' r='1'/%3E%3Ccircle cx='130' cy='300' r='1.3'/%3E%3Ccircle cx='333' cy='410' r='.9'/%3E%3Ccircle cx='512' cy='350' r='1.4'/%3E%3Ccircle cx='260' cy='233' r='1'/%3E%3Ccircle cx='71' cy='450' r='1.1'/%3E%3Ccircle cx='610' cy='455' r='.8'/%3E%3C/g%3E%3Cpath d='M450 210l6 3 4-2 5 4M90 160l5-2 3 3' stroke='%231d1c20' stroke-opacity='.3' fill='none'/%3E%3C/svg%3E"); }
+html, body { background:var(--grain), radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60,50,30,.10) 100%), var(--bg); }
+
+/* cards are full frame: the 1600 x 900 stage scaled to 1920 x 1080. Recordings stay inset, pasted on with a white edge */
+#stage:not(.shot) { left:0; top:0; transform:scale(1.2); transform-origin:0 0; }
+#stage.shot { outline:none; box-shadow:0 0 0 9px var(--paperw), 8px 14px 30px 8px rgba(40,36,30,.32); top:90px; }
+/* paper over everything: grain and specks that change every 8 frames, as if the frame were re-printed */
+#stage:not(.shot)::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:8; mix-blend-mode:multiply;
+  background:var(--specks) 0 0/640px 480px, var(--grain), radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(60,50,30,.12) 100%); }
+body[data-boil="1"] #stage::after { background-position:213px 97px, 0 0, 0 0; }
+body[data-boil="2"] #stage::after { background-position:-171px 251px, 0 0, 0 0; }
+#spot { outline-color:var(--yel); box-shadow:0 0 0 4000px rgba(239,235,227,.62); }
+#cap { display:none; }
+#speed { font-family:Elite; }
+
+h1 { font-size:112px; line-height:1.02; letter-spacing:-.01em; }
+h2 { font-size:68px; line-height:1.08; letter-spacing:-.005em; }
+.t { font-size:38px; line-height:1.3; font-weight:400; } .s { font-size:28px; line-height:1.3; font-weight:400; }
+
+/* paper pieces: the torn edge and shadow sit on a layer behind the content, so text stays crisp */
+.sheet, .node, .tag, .kicker, .bar, .grid { isolation:isolate; background:none; box-shadow:none; }
+.sheet::before, .node::before, .tag::before, .kicker::before, .bar::before, .grid::before { content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--grain), var(--beige); filter:url(#torn) var(--shadow); }
+.kicker, .tag { position:absolute; font-family:Elite; font-size:24px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink);
+  padding:4px 12px 2px; transform:rotate(-1.5deg); white-space:nowrap; }
+.kicker::before, .tag::before, .node.on::before, .bar.on::before { background:var(--grain), var(--yel); }
+.kicker { left:90px; top:12px; } .kicker ~ h2 { margin-top:30px; }
+.sheet { position:absolute; padding:70px 40px 34px; transform:rotate(-.6deg); }
+.sheet > .tag { left:34px; top:-12px; }
+.grid { position:absolute; transform:rotate(.5deg); }
+.grid::before { background:linear-gradient(rgba(120,112,100,.28) 1px, transparent 1px) 0 0/34px 34px, linear-gradient(90deg, rgba(120,112,100,.28) 1px, transparent 1px) 0 0/34px 34px, var(--paperw); }
+
+/* the one phrase: yellow paint behind ink */
+.accent { color:var(--ink); background:linear-gradient(100deg, transparent .2em, rgba(237,189,46,.92) .25em calc(100% - .25em), transparent calc(100% - .2em));
+  mix-blend-mode:multiply; padding:0 .3em; border-radius:.2em .5em .3em .45em; }
+/* nodes are paper sheets; the one that matters is painted yellow */
+.node { border:0; border-radius:0; font-weight:600; transform:rotate(-1deg); }
+.node:nth-of-type(even) { transform:rotate(1.2deg); } .node:nth-of-type(3n) { transform:rotate(-.4deg); }
+.node small { font-family:Elite; font-size:20px; letter-spacing:.04em; font-weight:400; }
+.node.on { background:none; color:var(--ink); } .node.on small { color:var(--ink); opacity:.8; }
+.bar::before { background:repeating-linear-gradient(45deg, rgba(29,28,32,.55) 0 2px, transparent 2px 11px), var(--beige); }
+.strike { text-decoration-thickness:6px; }
+
+/* felt-marker ink: constant weight on screen at any zoom, and it boils */
+svg.wires, svg.ink { filter:url(#shaky); }
+svg.wires path, svg.ink path { fill:none; stroke:var(--ink); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; }
+.board svg.ink { position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible; }
+.board svg.ink path { stroke-width:calc(6px / var(--zs, 1)); }   /* --zs is the camera's zoom, from engine.js */
+svg.ink path.dashed { stroke-dasharray:22 16; stroke-linecap:butt; }
+.board svg.ink path.dashed { stroke-dasharray:calc(22px / var(--zs, 1)) calc(16px / var(--zs, 1)); }
+svg.ink path.arrow { marker-end:url(#arrowhead); }
+
+.note { position:absolute; font-family:Marker; font-size:44px; line-height:1.05; color:var(--ink); transform:rotate(-3deg); white-space:pre; }
+.board .note { --tilt:-3deg; }
+.paint { position:absolute; mix-blend-mode:multiply; opacity:.92; background:var(--yel); filter:url(#paint); }
+img.prop { filter:url(#cut); }
+.cutout { position:absolute; filter:url(#cut); }
+
+/* the engraved vocabulary: board.mjs draws with these, and so does a board drawn by hand ("svg" in board.json).
+   Lines are ink at 2, 4 or 6 px; fills are paper, beige, hatch or cross-hatch; the one yellow comes only from "featured". */
+.board .e { fill:none; stroke:var(--ink); stroke-width:4px; stroke-linejoin:round; stroke-linecap:round; }
+.board .e-thin { fill:none; stroke:var(--ink); stroke-width:2px; stroke-linecap:round; }
+.board .e-dash { stroke-dasharray:22 18; stroke-linecap:butt; }
+.board .e-erase { fill:none; stroke:var(--bg); stroke-linejoin:round; }
+.board .e-paper { fill:var(--beige); } .board .e-paper-w { fill:var(--paperw); } .board .e-shadow { fill:rgba(40,36,30,.28); }
+.board .e-hatch { fill:url(#bd-hatch); } .board .e-cross { fill:url(#bd-cross); } .board .e-shade { fill:url(#bd-shade); }
+.board .e-yel { fill:var(--yel); fill-opacity:.9; }
+.board .sweep { mix-blend-mode:multiply; }   /* paint goes over the ink, never hides it; on the group, which the sweep's clip isolates */
+.board .e-dot, .board .e-pin { fill:var(--ink); }
+.board .e-greek { fill:none; stroke:var(--ink); stroke-opacity:.3; stroke-linecap:butt; }
+.board .e-label { font-family:Caslon; fill:var(--ink); text-anchor:middle; }
+.board .e-type { font-family:Elite; fill:var(--ink); }
+
+/* ransom letters: five paper kinds in turn, each cut at its own angle */
+.ransom { position:absolute; white-space:nowrap; font-size:120px; line-height:1; }
+.ransom .ch { display:inline-block; padding:.04em .14em; margin:0 .03em; box-shadow:3px 5px 9px rgba(40,36,30,.3);
+  font-family:Caslon; font-weight:700; background:var(--beige); color:var(--ink); }
+.ransom .ch:nth-child(5n+2) { font-family:Anton; font-weight:400; background:var(--ink); color:var(--beige); transform:rotate(4deg) translateY(.05em) scale(.92); }
+.ransom .ch:nth-child(5n+3) { background:var(--ink); color:var(--yel); transform:rotate(-6deg) scale(1.08); }
+.ransom .ch:nth-child(5n+4) { font-family:Elite; font-weight:400; background:var(--ink); color:var(--beige); transform:rotate(3deg) translateY(-.06em); }
+.ransom .ch:nth-child(5n)   { font-family:Anton; font-weight:400; background:var(--yel); color:var(--ink); transform:rotate(-3deg) scale(.95); }
+.ransom .ch:nth-child(5n+1) { transform:rotate(-2deg); }
+.ransom .ch.sp { background:none; box-shadow:none; transform:none; width:.3em; }

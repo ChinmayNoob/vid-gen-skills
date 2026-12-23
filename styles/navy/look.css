@@ -1,0 +1,21 @@
+/* Navy: the house look, from the weekly demo of 10 Dec 2026. Navy field, rounded stage, Avenir Next,
+   amber uppercase kicker per card, rounded panel boxes, amber pill for the one highlighted phrase. */
+:root { --bg:#151a2d; --panel:#1f2540; --ink:#f4f5fa; --dim:#9aa3c2; --amber:#f5b94a; --red:#ef6b6b; --edge:#39416a;
+  --font:"Avenir Next","Helvetica Neue",system-ui,sans-serif; --head-stretch:100%; --head-weight:650; --line:2px;
+  --bar:#4a5488; --bar-on:var(--amber); }
+html, body { background:var(--bg); color:var(--ink); }
+#stage { border-radius:18px; box-shadow:0 24px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); background:#0f1323; }
+.card { background:radial-gradient(1200px 700px at 30% 20%, #262d52 0%, #171c33 60%, #12162a 100%); }
+.kicker { position:absolute; left:90px; top:28px; font-size:22px; letter-spacing:.16em; text-transform:uppercase; color:var(--amber); font-weight:600; }
+h2 { font-size:48px; letter-spacing:-.01em; margin-top:22px; }
+h1 { font-size:84px; font-weight:700; letter-spacing:-.02em; line-height:1.08; }
+#cap { font-size:34px; font-weight:500; color:var(--ink); }
+.t { font-size:32px; } .s { font-size:25px; } .row { font-size:32px !important; }
+.node { border:2px solid var(--edge); background:var(--panel); border-radius:16px; font-size:27px; font-weight:600; padding:8px 14px; }
+.node small { font-size:18px; color:var(--dim); }
+.node.on { background:var(--panel); color:var(--ink); border-color:var(--amber); box-shadow:0 0 0 6px rgba(245,185,74,.16); }
+.node.on small { color:var(--dim); opacity:1; }
+.accent { background:transparent; color:var(--amber); border:2px solid var(--amber); border-radius:999px; padding:.1em .7em; }
+svg.wires path { stroke:#5b6596; stroke-width:3; }
+.strike { text-decoration-thickness:4px; }
+.code { color:#c9cfe6; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+  <div class="card" id="card-land">
+    <div class="board">
+      <svg class="ink">
+        <path class="arrow" data-l="02" data-a="lands" d="M1800 1750 C 2100 1500, 2500 1550, 2750 1750"/>
+        <path id="route" class="dashed" data-l="03" data-a="sails" data-dur=".8" d="M3050 1800 C 3900 1500, 4900 1100, 5900 1450"/>
+        <path id="back" class="dashed" data-l="05" data-a="money" data-dur=".8" d="M5900 1750 C 5300 2500, 4700 2700, 4250 2600"/>
+        <path class="arrow" data-l="06" data-a="ledger" d="M4100 2450 C 4000 2000, 4000 1700, 4100 1400"/>
+      </svg>
+      <img class="prop pin" src="props/contract.svg" data-at="contracts" data-dy="-80" data-a="contract" style="width:200px;--tilt:-4deg">
+      <img class="prop pin" src="props/invoice.svg" data-at="billing" data-dx="-90" data-dy="-90" data-l="02" data-a="invoices" style="width:150px;--tilt:5deg" data-u="02">
+      <img class="prop pin" src="props/invoice.svg" data-at="billing" data-dx="60" data-dy="-60" data-l="02" data-a="invoices" style="width:150px;--tilt:-6deg">
+      <img class="prop pin" src="props/invoice.svg" data-ride="route" data-l="03" data-a="invoice" data-go="sails" data-dur="1.4" data-u="04" style="width:140px;--tilt:8deg">
+      <img class="prop pin" src="props/person-smug.svg" data-at="customer" data-dx="40" data-dy="-160" data-l="03" data-a="customer" data-u="03" style="width:200px">
+      <img class="prop pin" src="props/person-sad.svg" data-at="customer" data-dx="40" data-dy="-160" data-l="04" style="width:200px" data-u="04">
+      <img class="prop pin" src="props/clock.svg" data-at="customer" data-dx="-260" data-dy="40" data-l="04" data-a="late" style="width:150px;--tilt:-8deg" data-u="04">
+      <div class="note pin" data-at="customer" data-dx="-190" data-dy="190" data-l="04" data-a="late" data-u="04">day 47...</div>
+      <img class="prop pin" src="props/letter.svg" data-ride="route" data-l="05" data-a="reminder" style="width:150px" data-u="05">
+      <img class="prop pin" src="props/coins.svg" data-ride="back" data-l="05" data-a="money" data-go="money" data-dur="1.2" style="width:170px">
+      <img class="prop pin" src="props/stamp-paid.svg" data-at="ledger" data-dx="330" data-dy="-40" data-l="06" data-a="books" style="width:240px;--tilt:-6deg">
+    </div>
+    <div class="sheet" style="left:40px;top:34px;width:520px;height:210px" data-u="02"><div class="tag">FIG. 01</div><div class="type" style="font-size:56px">One contract,</div></div>
+    <div class="sheet" style="left:40px;top:34px;width:520px;height:210px" data-l="03" data-u="04"><div class="tag">FIG. 02</div><div class="type" style="font-size:56px">Net 30.</div></div>
+    <div class="sheet" style="left:470px;top:640px;width:660px;height:200px;transform:rotate(1deg)" data-l="06" data-a="line"><div class="tag">THE END</div><div class="ransom" style="left:50px;top:62px;font-size:84px" data-l="06" data-a="line">LINE BY LINE</div></div>
+    <div class="sheet" style="left:40px;top:34px;width:520px;height:210px" data-l="05"><div class="tag">FIG. 03</div><div class="type" style="font-size:56px">Paid, booked.</div></div>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="board.js"></script>
+<script src="vox.js"></script>
+<script src="engine.js"></script>

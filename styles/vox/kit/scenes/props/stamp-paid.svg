@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190" viewBox="0 0 300 190">
+<defs><filter id="nz" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".13" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -12 8.0"/></filter><mask id="rough" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="190"><rect width="300" height="190" filter="url(#nz)"/></mask></defs>
+<g transform="rotate(-9 150 95)"><rect x="36" y="42" width="228" height="106" rx="12" fill="#d8d8d8"/><g mask="url(#rough)"><rect x="46" y="52" width="208" height="86" rx="8" fill="none" stroke="#333" stroke-width="8"/><rect x="58" y="64" width="184" height="62" rx="4" fill="none" stroke="#333" stroke-width="3"/><text x="150" y="119" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="56" letter-spacing="6" fill="#333" text-anchor="middle">PAID</text></g></g>
+</svg>

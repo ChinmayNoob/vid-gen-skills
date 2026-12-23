@@ -1,0 +1,7 @@
+{ "size": [6400, 3600], "surface": "desk",
+  "items": [ { "id": "alert", "at": [1300, 1300], "w": 760, "h": 940, "title": "ALERT 02:14", "lines": 14 },
+    { "id": "logs", "at": [3100, 1050], "w": 900, "h": 700, "paper": "grid", "title": "LOGS", "lines": 8 },
+    { "id": "diff", "at": [4900, 1500], "w": 700, "h": 1000, "paper": "white", "title": "THE FIX", "lines": 16 },
+    { "id": "memo", "at": [2700, 2600], "w": 1000, "h": 640, "title": "POSTMORTEM", "lines": 7 } ],
+  "threads": [["alert", "logs"], ["logs", "diff"], ["alert", "memo"]],
+  "featured": [{ "item": "diff", "line": "01", "word": "<word>" }] }

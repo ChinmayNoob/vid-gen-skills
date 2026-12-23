@@ -1,0 +1,42 @@
+/* Structure shared by every look. A style's look.css sets the tokens below; scene.html links it after this file.
+   --mark-bg, --mark-ink and --bar-on are left unset here so they follow --ink and --bg when a chapter changes the field. */
+@font-face { font-family:Archivo; src:url(fonts/archivo.ttf); font-weight:100 900; font-stretch:62% 125%; }
+@font-face { font-family:Figtree; src:url(fonts/figtree.ttf); font-weight:300 900; }
+:root { --bg:#ffd23f; --ink:#111418; --dim:rgba(17,20,24,.66); --line:3px; 
+  --bar:rgba(17,20,24,.25); --font:Archivo,system-ui,sans-serif; --head-stretch:78%; --head-weight:800; --frame-radius:12px; }
+* { box-sizing:border-box; margin:0; }
+html,body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); color:var(--ink); font-family:var(--font); }
+#stage { position:absolute; left:160px; top:26px; width:1600px; height:900px; overflow:hidden; }
+#stage.shot { border-radius:var(--frame-radius); outline:var(--line) solid var(--ink); }
+.layer { position:absolute; inset:0; }
+#shot { position:absolute; left:0; top:0; width:1600px; height:900px; transform-origin:0 0; will-change:transform; }
+#shot img { position:absolute; left:0; top:0; width:1600px; height:900px; }
+#spot { position:absolute; border-radius:6px; outline:3px solid var(--bg); box-shadow:0 0 0 4000px rgba(17,20,24,.45); opacity:0; }
+#speed { position:absolute; right:160px; top:934px; font-size:20px; color:var(--dim); }
+#cap { position:absolute; left:160px; top:950px; width:1600px; height:116px; display:flex; align-items:center; justify-content:center;
+  text-align:center; font-size:32px; line-height:1.32; font-weight:550; padding:0 80px; text-wrap:balance; }
+.card { position:absolute; inset:0; display:none; }
+.abs { position:absolute; }
+h1, h2 { font-stretch:var(--head-stretch); font-weight:var(--head-weight); letter-spacing:-.015em; }
+h1 { font-size:124px; line-height:.98; }
+h2 { font-size:76px; line-height:1; }
+.dim { color:var(--dim); }
+/* the one thing the line is about: an inverted block, used once per card state */
+.accent { background:var(--mark-bg,var(--ink)); color:var(--mark-ink,var(--bg)); padding:.08em .4em; display:inline-block; }
+.t { font-size:36px; line-height:1.3; font-weight:500; } .s { font-size:27px; line-height:1.3; font-weight:500; }
+/* diagram parts: a node is a named thing, a wire is a relation. Nothing else gets a box. */
+.node { position:absolute; border:var(--line) solid var(--ink); border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; font-size:32px; font-weight:700; line-height:1.12; }
+.node small { font-size:21px; font-weight:500; color:var(--dim); margin-top:6px; }
+.node.on { background:var(--mark-bg,var(--ink)); color:var(--mark-ink,var(--bg)); } .node.on small { color:inherit; opacity:.75; }
+svg.wires { position:absolute; inset:0; width:1600px; height:900px; overflow:visible; }
+svg.wires path { fill:none; stroke:var(--ink); stroke-width:3; }
+.bar { position:absolute; height:64px; background:var(--bar); }
+.bar.on { background:var(--bar-on,var(--ink)); }
+.strike { text-decoration:line-through; text-decoration-thickness:5px; text-decoration-color:transparent; }
+/* boil: engine.js sets these each frame when the style has "boil"; zero otherwise */
+.card > *, .pin { translate:var(--bx,0) var(--by,0); rotate:var(--br,0deg); }
+/* a board the camera flies over, and pieces pinned to it at constant screen size (engine.js sets their scale) */
+.board { position:absolute; left:0; top:0; transform-origin:0 0; }
+.pin { position:absolute; transform-origin:0 0; transform:translate(-50%,-50%) translate(var(--dx,0px), var(--dy,0px)) rotate(var(--tilt,0deg)); width:max-content; }
+#flash { position:absolute; inset:0; background:#fffdf6; opacity:0; pointer-events:none; z-index:9; }

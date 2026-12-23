@@ -1,0 +1,8 @@
+{ "size": [7200, 4000], "surface": "paper", "grid": 80,
+  "nodes": [ { "id": "contracts", "at": [1200, 1300], "label": "CONTRACTS", "sub": "what was agreed" },
+    { "id": "billing", "at": [3600, 1300], "label": "BILLING", "sub": "turns terms into invoices" },
+    { "id": "payments", "at": [6000, 1300], "label": "PAYMENTS", "sub": "money comes in" },
+    { "id": "ledger", "at": [3600, 3000], "w": 1100, "label": "LEDGER", "sub": "every line booked" } ],
+  "pipes": [ { "from": "contracts", "to": "billing" }, { "from": "billing", "to": "payments" }, { "from": "payments", "to": "ledger" } ],
+  "featured": [{ "node": "billing", "line": "01", "word": "<word>" }],
+  "labels": [{ "text": "THE  MACHINE", "at": [3600, 420], "size": 140, "sp": 30 }] }

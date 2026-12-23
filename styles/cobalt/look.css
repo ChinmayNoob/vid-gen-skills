@@ -1,0 +1,6 @@
+/* Cobalt: one saturated blue field for the whole video, white type. */
+:root { --bg:#2447f9; --ink:#fff; --dim:rgba(255,255,255,.72); --mark-bg:#fff; --mark-ink:#2447f9; --bar:rgba(255,255,255,.3); --bar-on:#fff; }
+#stage.shot { outline-color:#fff; } #spot { outline-color:#fff; box-shadow:0 0 0 4000px rgba(10,20,90,.5); }
+svg.wires path { stroke:#fff; }
+h1 { font-size:150px; } h2 { font-size:104px; } .t { font-size:44px; } .s { font-size:32px; }
+.kicker { display:none; }

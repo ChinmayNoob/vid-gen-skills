@@ -1,0 +1,11 @@
+{
+  "feel": "A calm walkthrough for a customer or a formal audience. Light, quiet, unhurried; the recording carries the colour.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.35, "cfg": 0.45, "tempo": 1.1, "pause": 0.25 },
+  "gaps": { "line": 0.18, "chapter": 0.6 },
+  "hold": 8,
+  "cut": { "picture": "cut", "chapter": "fade" },
+  "reveal": "fade",
+  "camera": "glide",
+  "tail": 1.8,
+  "sound": { "music_db": -24 }
+}

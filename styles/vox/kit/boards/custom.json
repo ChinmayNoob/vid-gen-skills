@@ -1,0 +1,3 @@
+{ "size": [6400, 3600], "surface": "paper", "svg": "boards/custom.svg",
+  "places": { "base": [1000, 3200], "summit": [5600, 700] },
+  "labels": [{ "text": "THE  CLIMB", "at": [1600, 800], "size": 150, "sp": 30 }] }

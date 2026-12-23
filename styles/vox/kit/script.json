@@ -1,0 +1,14 @@
+{ "lines": [
+  { "id": "01", "beat": "sign", "say": "Every contract you sign starts a journey.", "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"home","w":4200}], ["contract", {"c":"contracts","w":2600}]] }, "sfx": [["slap","contract",-20]] },
+  { "id": "02", "beat": "sign", "say": "It lands in billing, which turns it into invoices.", "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"contracts","w":2600}], ["billing", {"c":"billing","w":2400}]] }, "sfx": [["marker","lands",-22],["slap","invoices",-20]] },
+  { "id": "03", "beat": "send", "say": "The invoice sails across to the customer.", "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"billing","w":2400}], ["sails", {"c":"wide","w":6400}]] }, "sfx": [["whoosh","sails",-22],["slap","customer",-20]] },
+  { "id": "04", "beat": "send", "say": "But the customer pays late.", "pause": 0.4, "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"wide","w":6400}], ["late", {"c":"customer","w":2600}]] }, "sfx": [["marker","late",-22]] },
+  { "id": "05", "beat": "home", "say": "So a reminder goes out, and the money comes home.", "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"customer","w":2600}], ["money", {"c":"wide","w":6400}], [1, {"c":"payments","w":2800}]] }, "sfx": [["slap","money",-20]] },
+  { "id": "06", "beat": "home", "say": "And the ledger books it, line by line.", "v": { "type": "card", "card": "land",
+    "cam": [[0, {"c":"payments","w":2800}], ["ledger", {"c":"ledger","w":2200}]] }, "sfx": [["slap","books",-18]] }
+] }

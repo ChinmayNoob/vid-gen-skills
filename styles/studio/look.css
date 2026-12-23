@@ -1,0 +1,5 @@
+/* Studio: light grey backdrop, ink type, one cobalt mark. Quiet; the recording carries the colour. */
+:root { --bg:#eceef1; --ink:#14171c; --dim:rgba(20,23,28,.6); --line:2px; --mark-bg:#2447f9; --mark-ink:#fff; --bar-on:#2447f9; --head-stretch:88%; --head-weight:750; }
+#stage.shot { outline-color:rgba(20,23,28,.18); box-shadow:0 18px 50px rgba(20,23,28,.14); }
+#spot { outline-color:#2447f9; }
+.kicker { display:none; }

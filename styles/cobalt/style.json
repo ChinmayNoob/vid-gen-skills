@@ -1,0 +1,11 @@
+{
+  "feel": "A launch post. One blue field, few and very large words, quick cuts, sound on every chapter change.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.5, "cfg": 0.45, "tempo": 1.22, "pause": 0.12 },
+  "gaps": { "line": 0.06, "chapter": 0.22 },
+  "hold": 3.5,
+  "cut": { "picture": "slide-left", "chapter": "slide-left" },
+  "reveal": "rise",
+  "camera": "snap",
+  "tail": 1.0,
+  "sound": { "chapter": "whoosh", "db": -18, "music_db": -20 }
+}
