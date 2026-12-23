@@ -4,7 +4,7 @@
 script.json: {"music": {...}, "lines": [...]}. Each line: {id, beat, say, cap, v} plus, when wanted:
   "hold": 1.5      on a line with no `say`: how long the picture plays without a voice
   "pause": 0.6     silence kept after this line
-  "cut": "fade"    how this line's picture arrives (cut | fade | flash | slide-left | slide-right | slide-up), instead of the style's
+  "cut": "fade"    how this line's picture arrives (cut | fade | flash | through | slide-left | slide-right | slide-up), instead of the style's
   "sfx": [["click", 0.4], ["impact", "approved", -6]]    [name in sfx/ or a file path, at, dB]
 v is one of
   {"type":"card","card":"name"}
@@ -12,8 +12,12 @@ v is one of
   {"type":"still","src":"../capture/name.png","cam":[...]}
 `at` (sfx, cam, spot, data-a in scene.html) is a fraction of the line 0..1, or a spoken word: "approved", or "invoice#2" for its second use.
 from/to of a clip take seconds or a mark name from the recording, with an optional +/- offset. cam rects are 16:9 in CSS px.
+In scene.html, data-sfx="thud" (or "thud:-12", or two names) on a cued element plays that sound at the element's own cue, and
+data-sfx-end when its motion ends (data-dur, else 0.9 s for a .bar, 0.8 s for the rest), so picture and sound share one cue.
+A sound with siblings name-2.wav, name-3.wav takes turns with them.
 music: {"file": "music.mp3", "from": 12.5, "db": -20, "drop": ["b07"]}    `drop`: lines that play with no music under them."""
 import array, json, os, re, subprocess, sys
+from html.parser import HTMLParser
 def run(*a): return subprocess.check_output(a)
 def dur(p): return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p))
 S=json.load(open('script.json')); S=S if isinstance(S,dict) else {'lines':S}; L=S['lines']; ST=json.load(open('style.json'))
@@ -67,16 +71,50 @@ open('scenes/timeline.js','w').write('window.TL='+json.dumps({'duration':total,'
 def peak(p):
     s=array.array('h',run('ffmpeg','-v','error','-i',p,'-ac','1','-ar','8000','-f','s16le','-')); w=80
     return max(range(0,max(1,len(s)-w),w),key=lambda i:sum(abs(q) for q in s[i:i+w]))/8000
-fx=[]
-def add(name,when_,db):
+def attack(p):
+    """seconds from the start of the file to where its loudest moment begins: a hit is felt when it starts, not when it peaks"""
+    s=array.array('h',run('ffmpeg','-v','error','-i',p,'-ac','1','-ar','8000','-f','s16le','-')); w=16
+    e=[max(map(abs,s[i:i+w]),default=0) for i in range(0,len(s),w)]; k=int(peak(p)*8000/w); top=max(e); j=min(range(max(0,k-3),min(len(e),k+8)),key=lambda i:-e[i]); lo=max(0,j-40)
+    while j>lo and max(e[max(0,j-3):j],default=0)>.3*top: j-=1
+    return j*w/8000
+fx=[]; turn={}
+def add(name,when_,db,sync=peak):
     p=name if os.path.exists(name) else f'sfx/{name}.wav'
     if not os.path.exists(p): sys.exit(f"no sound '{name}' in sfx/")
-    fx.append((p,when_,db))
+    alt=[p]+[q for n in (2,3) if os.path.exists(q:=p[:-4]+f'-{n}.wav')]; turn[p]=turn.get(p,-1)+1
+    fx.append((alt[turn[p]%len(alt)],when_,db,sync))
+class Cues(HTMLParser):
+    """the data-sfx elements of scene.html, each with the card and the line it belongs to (same rule as engine.js)"""
+    VOID=set('area base br col embed hr img input link meta source track wbr'.split())
+    def __init__(s): super().__init__(); s.up=[]; s.found=[]
+    def handle_startendtag(s,tag,at): s.see(dict(at))
+    def handle_starttag(s,tag,at):
+        c=s.see(dict(at))
+        if tag not in s.VOID: s.up.append((tag,*c))
+    def handle_endtag(s,tag):
+        while any(u[0]==tag for u in s.up) and s.up.pop()[0]!=tag: pass
+    def see(s,a):
+        card,line=s.up[-1][1:] if s.up else (None,None)
+        if (a.get('id') or '').startswith('card-'): card=a['id'][5:]
+        line=a.get('data-l') or line
+        if card and ('data-sfx' in a or 'data-sfx-end' in a): s.found.append((card,line,a))
+        return card,line
+page=Cues(); page.feed(open('scenes/scene.html',encoding='utf-8').read())
+ids=[l['id'] for l in lines]
+for card,line,a in page.found:
+    own=[l['id'] for l in lines if l['v'].get('card')==card]
+    if not own: continue   # a card no line uses
+    if line and line not in ids: sys.exit(f'card {card}: data-l="{line}" is not a line')
+    i=ids.index(line or own[0]); l=lines[i]; c=a.get('data-a') or '0'
+    c=float(c) if re.fullmatch(r'[01]?(\.\d+)?',c) and float(c)<=1 else c
+    t0=l['vs']+at(i,c)*(l['ve']-l['vs'])
+    for key,late in (('data-sfx',0),('data-sfx-end',float(a.get('data-dur') or (.9 if a.get('data-w') else .8)))):
+        for q in (a.get(key) or '').split(): name,_,db=q.partition(':'); add(name,t0+late,float(db or SND.get('hit_db',SND.get('db',-16))),attack)
 for i,l in enumerate(lines):
     if i and l['new'] and SND.get('chapter'): add(SND['chapter'],l['vs'],SND.get('db',-16))
-    elif i and l['cut']!='cut' and SND.get('picture'): add(SND['picture'],l['vs'],SND.get('db',-16))
+    elif i and l['cut']!='cut' and SND.get('picture'): add(SND['picture'],l['vs']+(.2 if l['cut']=='through' else 0),SND.get('db',-16))
     for c in L[i].get('sfx',[]): add(c[0],l['vs']+at(i,c[1])*(l['ve']-l['vs']),c[2] if len(c)>2 else SND.get('db',-16))
-peaks={p:peak(p) for p in {f[0] for f in fx}}
+peaks={(p,f):f(p) for p,f in {(q[0],q[3]) for q in fx}}
 os.makedirs('out',exist_ok=True); FMT='aresample=48000,aformat=channel_layouts=stereo'
 def mix(items,out,post):
     """items: [(file, start, dB)]"""
@@ -87,7 +125,7 @@ def mix(items,out,post):
     subprocess.check_call(a+['-filter_complex',';'.join(f),'-map','[o]','-t',str(total),out])
 vo=[(l['wav'],l['start'],0) for l in lines if l['wav']]
 mix(vo,'out/vo.wav',',loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000' if vo else '')
-mix([(p,s-peaks[p],db) for p,s,db in fx],'out/sfx.wav','')
+mix([(p,s-peaks[p,f],db) for p,s,db,f in fx],'out/sfx.wav','')
 M=S.get('music'); inp=['-i','out/vo.wav','-i','out/sfx.wav']
 if M:
     drops=[l for l in lines if l['id'] in M.get('drop',[])]

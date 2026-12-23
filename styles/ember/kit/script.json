@@ -1,0 +1,11 @@
+{ "music": { "file": "sfx/drone.wav", "db": -18, "drop": ["08"] },
+  "lines": [
+  { "id": "01", "beat": "open", "say": "Make every single word land.", "pause": 0.5, "v": { "type": "card", "card": "hook" } },
+  { "id": "02", "beat": "press", "say": "Take the whole story, and compress it down to one number.", "pause": 0.4, "v": { "type": "card", "card": "press" } },
+  { "id": "03", "beat": "race", "say": "This style runs at sixty frames a second, twice the usual rate.", "pause": 0.5, "v": { "type": "card", "card": "race" } },
+  { "id": "04", "beat": "cue", "say": "And one cue fires the sound, the kick, and the flash together.", "pause": 0.2, "v": { "type": "card", "card": "cue" } },
+  { "id": "05", "beat": "scan", "say": "It is a single attribute on the element.", "v": { "type": "card", "card": "scan" } },
+  { "id": "06", "beat": "scan", "say": "So nothing drifts.", "pause": 0.6, "v": { "type": "card", "card": "scan" } },
+  { "id": "07", "beat": "build", "say": "Build something heavy,", "pause": 0.35, "v": { "type": "card", "card": "beam" } },
+  { "id": "08", "beat": "end", "say": "and make it hit.", "cut": "cut", "v": { "type": "card", "card": "flood" } }
+] }

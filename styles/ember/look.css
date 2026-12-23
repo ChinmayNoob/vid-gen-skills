@@ -1,0 +1,76 @@
+/* Ember: black, ONE glowing colour, and its hot white edge. Change --ink, --hot, --deep and --glow together for another colour; never use two.
+   Type is Libre Caslon Condensed in capitals for words, JetBrains Mono for labels and code (both OFL). No captions: the words are the picture.
+   Pieces for scene.html (all take data-a / data-l / data-u, and data-sfx / data-sfx-end, which play a sound AND kick the frame):
+     .up          a line of type whose letters climb out of a slot; one element per line of text. Without a cue it is there when the card arrives
+     .lead .big .tail   the three sizes, stacked in a .col: what it is, the number, what the number means
+     .lab         a mono label                       .accent   a filled block that stamps down on the one word that matters
+     .bar         a comparison (data-w0, data-w); its leading edge glows until it stops. .bar.on is ours, .bar the other one
+     .press       a hydraulic press that crushes a stack: data-to=".4" leaves 40% of it, data-n plates
+     .scan        a block of code or data uncovered by a hot bar; put real text inside, or leave it empty for machine noise (data-rows, data-cols)
+     .beam        a girder on cables that drops in with a word on it and swings
+     .cells       data-n squares filling up in data-cols columns, data-lit of them lit
+     .spark       a hot point; give it data-ride to run along a wire
+     .card.flood  the whole frame turned to solid colour with dark type. Once per video, with "cut": "cut" on its line */
+@font-face { font-family:CaslonC; src:url(fonts/caslon-condensed.ttf); font-weight:400 700; }
+@font-face { font-family:Mono; src:url(fonts/jetbrains-mono.ttf); font-weight:100 800; }
+:root { --bg:#050002; --ink:#fc3626; --hot:#ffd0b0; --deep:#9c201a; --glow:252,42,26; --dim:#c4382c;
+  --mark-bg:var(--ink); --mark-ink:#2a0304; --bar:var(--deep); --bar-on:var(--ink); --line:3px; --frame-radius:14px;
+  --font:Mono,ui-monospace,monospace; --head-stretch:100%; --head-weight:500;
+  --shx:0px; --shy:0px; --zoom:1; --flare:0;      /* ember.js drives these every frame */
+  --neon:0 0 .02em rgba(var(--glow),.9), 0 0 .09em rgba(var(--glow),.55), 0 0 .3em rgba(var(--glow),.38);
+  --neon-box:0 0 6px rgba(var(--glow),.75), 0 0 26px rgba(var(--glow),.45), 0 0 80px rgba(var(--glow),.2);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .3 0 0 0 0 .25 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+html, body { background:var(--bg); }
+/* the room: a faint red haze that swells with every hit. The grain hides banding in the dark gradient; it holds still, since moving grain makes the file many times larger */
+#room { position:absolute; inset:0; background:radial-gradient(ellipse 52% 62% at 50% 54%, rgba(var(--glow),.2), rgba(var(--glow),.07) 55%, transparent 100%); opacity:calc(.5 + .9 * var(--flare)); }
+#grain { position:absolute; inset:0; background:var(--grain); opacity:.11; z-index:20; pointer-events:none; }
+#sparks { position:absolute; inset:0; z-index:15; pointer-events:none; }
+
+/* cards fill the frame; the frame itself takes the hits */
+#stage { overflow:visible; }
+#stage:not(.shot) { left:160px; top:90px; transform:translate(var(--shx), var(--shy)) scale(calc(1.2 * var(--zoom))); }
+#stage.shot { top:90px; overflow:hidden; outline:2px solid var(--ink); box-shadow:var(--neon-box); transform:translate(var(--shx), var(--shy)); }
+#spot { outline-color:var(--hot); box-shadow:0 0 0 4000px rgba(5,0,2,.66); }
+#cap { display:none; } #flash { background:var(--ink); }
+
+h1, h2, .up { font-family:CaslonC, Georgia, serif; font-weight:var(--head-weight); font-feature-settings:"lnum","kern"; text-transform:uppercase; white-space:nowrap; letter-spacing:-.012em; word-spacing:.09em; line-height:.86; text-shadow:var(--neon); }
+h1 { font-size:240px; } h2 { font-size:92px; }
+.up { width:max-content; font-size:150px; } .up span { position:relative; }
+.col { position:absolute; left:84px; top:96px; display:flex; flex-direction:column; align-items:flex-start; }
+.lead { font-size:88px; } .big { font-size:330px; margin-top:8px; letter-spacing:-.03em; } .tail { font-size:172px; margin-top:4px; }
+.mid { position:absolute; left:0; width:1600px; display:flex; justify-content:center; }
+.lc { text-transform:none; }
+.lab { font-size:26px; line-height:1.2; font-weight:500; letter-spacing:.03em; text-transform:uppercase; white-space:nowrap; text-shadow:0 0 10px rgba(var(--glow),.6); }
+.t, .s { font-weight:500; text-shadow:0 0 12px rgba(var(--glow),.5); } .kicker { display:none; }
+
+.accent { box-shadow:var(--neon-box); text-shadow:none; padding:.1em .22em .08em; line-height:.86; }
+.boxed { border:var(--line) solid var(--ink); box-shadow:var(--neon-box), inset 0 0 22px rgba(var(--glow),.3); padding:.12em .2em .1em; }
+.node { border-radius:10px; background:rgba(var(--glow),.05); box-shadow:var(--neon-box), inset 0 0 26px rgba(var(--glow),.18); font-family:CaslonC, Georgia, serif; font-size:64px; font-weight:500; text-transform:uppercase; line-height:.95; text-shadow:var(--neon); }
+.node small { font-family:Mono; font-size:22px; letter-spacing:.03em; margin-top:12px; color:var(--dim); text-shadow:none; }
+.node.on { text-shadow:none; } .node.on small { opacity:.9; }
+svg.wires { filter:drop-shadow(0 0 5px rgba(var(--glow),.8)) drop-shadow(0 0 18px rgba(var(--glow),.45)); } svg.wires path { stroke-width:4; stroke-linecap:round; }
+/* --heat is 1 at the moment an element lands and cools to 0; ember.js sets it on everything that has a data-sfx */
+.node, .accent, .boxed { filter:brightness(calc(1 + .9 * var(--heat, 0))); }
+.bar { height:56px; box-shadow:0 0 20px rgba(var(--glow),.25); background:repeating-linear-gradient(90deg, rgba(0,0,0,.1) 0 2px, transparent 2px 9px), var(--bar); }
+.bar.on { box-shadow:var(--neon-box); background:repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 2px, transparent 2px 9px), var(--bar-on); }
+.bar::after { content:""; position:absolute; right:0; top:0; bottom:0; width:6px; background:var(--hot); box-shadow:0 0 14px rgba(var(--glow),1), 0 0 60px 14px rgba(var(--glow),.75); opacity:var(--heat, 0); }
+.track { position:absolute; height:12px; background:repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 16px); opacity:.55; }
+.spark { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:var(--hot); box-shadow:0 0 12px 3px rgba(var(--glow),1), 0 0 50px 14px rgba(var(--glow),.7); }
+
+/* machines: ember.js builds the parts and moves them */
+.press, .beam, .scan, .cells { position:absolute; }
+.press.dull { filter:brightness(.62); }
+.press > div { position:absolute; }
+.pr-rod { left:50%; width:58px; margin-left:-29px; top:-900px; background:linear-gradient(90deg, #6d120f, var(--ink) 22%, #ff8a6a 34%, var(--ink) 48%, #7c1511 88%); box-shadow:var(--neon-box); }
+.pr-head, .pr-base { left:0; right:0; border-radius:3px; background:radial-gradient(circle at 24px 50%, #2a0304 5px, transparent 6px), radial-gradient(circle at calc(100% - 24px) 50%, #2a0304 5px, transparent 6px), linear-gradient(#ff7a5c, var(--ink) 12%, #b3261d 85%, #ff6a4c); box-shadow:var(--neon-box); }
+.pr-head { height:38px; } .pr-base { bottom:0; height:28px; background:linear-gradient(#ff8a6a, var(--ink) 14%, #7c1511); }
+.pr-plate { left:18px; right:18px; background:linear-gradient(rgba(42,3,4,.0) 80%, rgba(42,3,4,.75) 80%), var(--ink); }
+.scan { font-size:22px; } .scan pre { font:500 1em/1.36 Mono, monospace; color:var(--ink); white-space:pre; text-shadow:0 0 9px rgba(var(--glow),.55); }
+.scan i { position:absolute; top:-8px; bottom:-8px; width:9px; background:linear-gradient(90deg, var(--ink), var(--hot)); box-shadow:0 0 16px rgba(var(--glow),1), 0 0 70px 16px rgba(var(--glow),.6); }
+.beam { transform-origin:50% -900px; } /* centred: put it in a .mid */ .mid > .beam { position:relative; } .beam > .up { padding:0 .28em; margin-bottom:.02em; }
+.beam b { display:block; height:34px; border:solid var(--ink); border-width:5px 0; background:radial-gradient(circle, var(--ink) 2px, transparent 3px) 0 50%/52px 100%, rgba(var(--glow),.22); box-shadow:var(--neon-box); }
+.beam u { position:absolute; bottom:34px; width:4px; height:1400px; background:var(--ink); box-shadow:0 0 12px rgba(var(--glow),.8); } .beam u:nth-of-type(1) { left:14px; } .beam u:nth-of-type(2) { right:14px; }
+.cells { display:grid; gap:7px; } .cells s { aspect-ratio:1; border:2px solid var(--deep); } .cells s.lit { background:var(--ink); border-color:var(--ink); box-shadow:0 0 14px rgba(var(--glow),.6); }
+
+.card.flood { inset:-120px -200px; padding:120px 200px; background:radial-gradient(ellipse at 50% 48%, #ff4632, #ee3425 60%, #bd241a); }
+.flood > * { margin:0; } .flood .up, .flood .lab { color:#2a0304; text-shadow:none; }

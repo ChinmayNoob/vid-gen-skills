@@ -1,0 +1,12 @@
+{
+  "feel": "A machine in a dark room. One glowing colour on black, huge condensed serif words, and every word, bar and press lands with weight: a thud you can almost feel, a kick of the frame, a flash that cools. Scenes never cut, they rush through each other.",
+  "voice": { "ref": "prep/ref/A.wav", "exaggeration": 0.45, "cfg": 0.45, "tempo": 1.18, "pause": 0.15 },
+  "gaps": { "line": 0.08, "chapter": 0.3 },
+  "hold": 2.5,
+  "fps": 60,
+  "cut": { "picture": "through", "chapter": "through" },
+  "reveal": "fade",
+  "camera": "snap",
+  "tail": 1.8,
+  "sound": { "picture": "dive", "chapter": "dive", "db": -14, "hit_db": -9, "music_db": -18 }
+}

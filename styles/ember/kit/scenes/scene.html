@@ -1,0 +1,79 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Scene</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="style.css">
+<div id="stage">
+  <div class="layer" id="shotLayer"><div id="shot"><img><div id="spot"></div></div></div>
+
+  <!-- the first frame is already a title; the last word is the hit -->
+  <div class="card" id="card-hook">
+    <div class="mid" style="top:150px"><div class="up" style="font-size:150px">Every word</div></div>
+    <div class="mid" style="top:330px"><div class="up" style="font-size:400px" data-a="land" data-sfx="slam:-5">Lands</div></div>
+  </div>
+
+  <!-- what it is, the number, what the number means; the machine shows it happening -->
+  <div class="card" id="card-press">
+    <div class="col">
+      <div class="up lead">The whole story</div>
+      <div class="up big" data-a="one" data-sfx="thud">1</div>
+      <div class="up tail" data-a="number" data-sfx="tick">Number</div>
+    </div>
+    <div class="press" style="left:980px;top:120px;width:460px;height:640px" data-to=".3" data-a="compress" data-dur=".6" data-sfx="servo:-16" data-sfx-end="slam:-8"></div>
+  </div>
+
+  <!-- two bars, one scale -->
+  <div class="card" id="card-race">
+    <div class="col">
+      <div class="up lead">Frames a second</div>
+      <div class="up big" data-a="sixty" data-sfx="thud">60</div>
+      <div class="up tail" data-a="twice" data-sfx="thud">2× usual</div>
+    </div>
+    <div class="abs lab" style="left:860px;top:300px" data-a="sixty">Ember&nbsp;&nbsp;60</div>
+    <div class="track" style="left:860px;top:374px;width:640px"></div>
+    <div class="bar on" style="left:860px;top:338px" data-a="sixty" data-w0="0" data-w="640" data-sfx-end="spool:-11"></div>
+    <div class="abs lab dim" style="left:860px;top:470px" data-a="usual">The other styles&nbsp;&nbsp;30</div>
+    <div class="track" style="left:860px;top:544px;width:640px"></div>
+    <div class="bar" style="left:860px;top:508px" data-a="usual" data-w0="0" data-w="320" data-sfx-end="latch"></div>
+  </div>
+
+  <!-- a spark runs the wire, and each thing it reaches stamps in -->
+  <div class="card" id="card-cue">
+    <svg class="wires"><path id="w1" d="M530 450 H760 V200 H1010" data-a="fires" data-dur=".3"/><path id="w2" d="M530 450 H1010" data-a="fires" data-dur=".3"/><path id="w3" d="M530 450 H760 V700 H1010" data-a="fires" data-dur=".3"/></svg>
+    <div class="node on" style="left:130px;top:330px;width:400px;height:240px;font-size:110px" data-a="cue" data-sfx="thud">1 cue</div>
+    <div class="spark" data-ride="w1" data-a="fires" data-go="fires" data-dur=".5" data-sfx="tick"></div>
+    <div class="spark" data-ride="w2" data-a="fires" data-go="fires" data-dur=".5"></div>
+    <div class="spark" data-ride="w3" data-a="fires" data-go="fires" data-dur=".5"></div>
+    <div class="node" style="left:1010px;top:110px;width:440px;height:180px" data-a="sound" data-sfx="latch">Sound</div>
+    <div class="node" style="left:1010px;top:360px;width:440px;height:180px" data-a="kick" data-sfx="thud">Kick</div>
+    <div class="node" style="left:1010px;top:610px;width:440px;height:180px" data-a="flash" data-sfx="latch">Flash</div>
+  </div>
+
+  <!-- real code, uncovered by the bar; then the point stamps over it -->
+  <div class="card" id="card-scan">
+    <div class="scan" style="left:300px;top:96px;font-size:50px" data-a="is" data-dur=".9" data-sfx="keys:-14" data-sfx-end="latch">
+&lt;div class="up"
+     data-a="land"
+     data-sfx="slam"&gt;
+  Lands
+&lt;/div&gt;</div>
+    <div class="mid" style="top:560px"><div class="up accent" style="font-size:200px" data-l="06" data-a="drifts" data-sfx="slam:-9">0 drift</div></div>
+  </div>
+
+  <!-- a word with weight -->
+  <div class="card" id="card-beam">
+    <div class="mid" style="top:130px"><div class="beam" data-a="build" data-dur=".3" data-sfx-end="thud"><div class="up" style="font-size:300px">Build</div></div></div>
+    <div class="mid" style="top:560px"><div class="up" style="font-size:170px" data-a="something" data-sfx="tick">Something heavy</div></div>
+  </div>
+
+  <!-- the one inversion: silence before it, everything on it -->
+  <div class="card flood" id="card-flood">
+    <div class="mid" style="top:250px;left:200px"><div class="up" style="font-size:210px">Make it</div></div>
+    <div class="mid" style="top:440px;left:200px"><div class="up" style="font-size:520px" data-a="hit" data-sfx="slam:-2">Hit</div></div>
+  </div>
+</div>
+<div id="speed"></div>
+<div id="cap"></div>
+<script src="timeline.js"></script>
+<script src="ember.js"></script>
+<script src="engine.js"></script>

@@ -8,6 +8,7 @@ A style is a folder with two files: `style.json` (pace, cuts, camera, sound) and
 | `studio` | a calm walkthrough: light, quiet, unhurried | customers, formal audiences, colourful recordings |
 | `cobalt` | a launch post: blue field, huge words, quick cuts, sound | one topic, under a minute |
 | `vox` | a paper collage on one engraved board the camera flies across: Caslon, one yellow, marker ink, halftone cut-outs, ransom-note numbers, every piece slapped down and wobbling | opt-in, for a story: how something came to be, a journey through the product, a history, a route. Not a screen walkthrough (see below) |
+| `ember` | a machine in a dark room: one glowing red on black, huge condensed serif words, every landing a thud and a kick of the frame, scenes that rush through each other | opt-in, for a launch, a benchmark, a big claim with numbers. Not yet used on a finished video (see below) |
 
 ## The dials
 
@@ -18,13 +19,14 @@ A style is a folder with two files: `style.json` (pace, cuts, camera, sound) and
 | `voice.exaggeration`, `voice.cfg` | how expressive the voice is (0.25 to 0.7), and how deliberate (lower is slower). Changing either means regenerating: pass every line id to `voice.py` |
 | `gaps` | silence between lines, and between chapters |
 | `hold` | seconds a picture may stand still before the sheet reports it. The strongest single dial for energy |
-| `cut.picture`, `cut.chapter` | how a new picture arrives: `cut`, `fade`, `slide-left`, `slide-right`, `slide-up`, `flash` |
+| `cut.picture`, `cut.chapter` | how a new picture arrives: `cut`, `fade`, `slide-left`, `slide-right`, `slide-up`, `flash`, `through` (the old card rushes past the viewer, the new one comes up behind it) |
 | `reveal` | how an element enters a card: `fade`, `rise`, or `slap` (lands at 110%, 98%, 100%, with no fade) |
+| `fps` | pictures a second, 30 if unset. 60 makes fast moves smooth and doubles the render time |
 | `twos` | `true` draws 15 pictures a second instead of 30: the hand-made, stop-motion feel |
 | `ink` | seconds a path takes to draw on (0.25 if unset) |
 | `boil` | pixels every piece on a card wobbles by, with a new pose every 8 frames, so a held card is never dead. The `STILL` check ignores it |
 | `camera` | `glide` eases between frames, `snap` gets there at once and settles |
-| `sound` | effect on each `chapter` or `picture` change, their level `db`, and `music_db`. Empty is voice only |
+| `sound` | effect on each `chapter` or `picture` change, their level `db`, and `music_db`. `hit_db` is the level of sounds set in `scene.html` with `data-sfx`. Empty is voice only |
 
 `cut` is the default because it is invisible. Use a visible one for a change the viewer should feel (time passing, a new chapter), and a single kind per video.
 
@@ -45,6 +47,10 @@ Copy the nearest `look.css` and set its tokens. Text reads at 4.5:1 or better on
 ## Vox
 
 `vox` is opt-in: choose it when the user wants a story told, not a screen shown. It has its own `kit/` (copied in by step 3): `board.mjs` draws one engraved board from `board.json` (a real map, invented land, a machine of stations and pipes, a timeline, a desk of pinned papers, a newspaper page, or a drawing made up for the story), `boards/` has a working example of each, `props/` holds halftone cut-outs, `vox.js` holds the paper filters, and the example scene tells a contract's journey to the ledger. Read [vox/STORY.md](vox/STORY.md) before the beat table: it gives the story shape, the camera plan and the rules for each piece. `look.css` lists the pieces at its top.
+
+## Ember
+
+`ember` is opt-in: choose it when the user wants impact, and has short claims and real numbers to land. Derived on 23 Dec 2026 from a launch film the user gave as a reference. Its `kit/` brings `ember.js` (the type, the machines, the kick), a set of tuned sounds with the script that draws them (`sfx_ember.py`), two fonts and an example scene that shows most pieces. Read [ember/STORY.md](ember/STORY.md) before the beat table. For another colour, change the five colour tokens at the top of `look.css` together.
 
 ## What the user has turned down
 

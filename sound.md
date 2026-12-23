@@ -13,6 +13,7 @@ Four kinds cover nearly everything. `sfx/` has a plain one of each; any `.wav` o
 | `impact` | this matters | the one result the video is about |
 | `click` | a small thing lands | items appearing in a quick row, a press |
 
+- When a sound belongs to one element, set it on the element in `scene.html`: `data-sfx="click"` plays at its cue, `data-sfx-end="impact"` when its motion ends. It then follows the element through every retake.
 - A picture that does not move or change gets no effect.
 - The riser and impact pair is the strongest device here. Use it once.
 - Keep effects about 16 dB under the voice, and quieter when they repeat.

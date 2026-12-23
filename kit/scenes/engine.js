@@ -11,6 +11,9 @@
 //   data-ride="pathId" moves an element along that path, starting on data-go="word" (its own line) or data-go="<line id>:word", over data-dur seconds.
 //   .sweep is painted on from the bottom up over data-dur (0.6 s). svg path.dashed draws on through a mask. data-dur sets any path's draw time.
 // style.json decides how an element enters (reveal), how the camera moves (camera) and how pictures change (cut).
+// cut "through": the old card rushes past the viewer while the new one comes up from behind it (THROUGH seconds in all).
+// A style's own script (loaded before this file) may set window.pieceHook(card, line, p, t), called for every card drawn, and
+// window.frameHook(line, p, t), called once a frame. Keep endless motion in frameHook and off the card, or the STILL check goes blind.
 // window.problems lists broken cues; render.mjs and still.mjs stop on them. window.cardHooks[name](line, p, t) runs each frame for anything the attributes cannot express.
 const $ = s => document.querySelector(s);
 const clamp = k => k < 0 ? 0 : k > 1 ? 1 : k;
@@ -84,11 +87,45 @@ for (const el of document.querySelectorAll('.type,.note,.ransom')) { const out =
     n.remove(); }
   el._ch = out; }
 const flash = Object.assign(document.createElement('div'), { id: 'flash' }); stage.append(flash);
+const THROUGH = .62;
 // how the new picture arrives; `content` is the card or the recording
 function arrive(content, line, t) { const k = clamp((t - line.vs) / .28), e = snap(k), c = line.cut;
-  content.style.opacity = c === 'fade' || c.startsWith('slide') ? e : 1;
+  content.style.opacity = c === 'fade' || c.startsWith('slide') ? e : c === 'through' ? clamp((t - line.vs - .1) / .08) : 1;
+  content.style.scale = c === 'through' && t - line.vs < THROUGH ? .2 + .8 * snap((t - line.vs - .1) / (THROUGH - .1)) : ''; content.style.filter = content.style.zIndex = '';
   content.style.translate = { 'slide-left': `${90 * (1 - e)}px 0`, 'slide-right': `${-90 * (1 - e)}px 0`, 'slide-up': `0 ${70 * (1 - e)}px` }[c] || 'none';
   flash.style.opacity = c === 'flash' ? .8 * (1 - clamp((t - line.vs) / .2)) : 0; }
+// every cued element of a card, as it is at time t of one of the card's lines
+function drawCard(card, line, p, t) { const v = line.v;
+  const board = card.querySelector('.board'); let zs = 1;
+  if (board && line._cam) { const r = camAt(line._cam, p); zs = 1600 / r[2];
+    board.style.transform = `scale(${zs}) translate(${-r[0]}px, ${-r[1]}px)`; board.style.setProperty('--zs', zs.toFixed(4)); }
+  for (const el of card.querySelectorAll('[data-a]')) { const k = clamp(since(el, v.card, line, t) / 0.25);
+    if (el.tagName === 'path') { const k = clamp(since(el, v.card, line, t) / (+el.dataset.dur || ST.ink || .25));
+      (el._ink || el).style.strokeDashoffset = 1 - k; el.style.markerEnd = k < 1 ? 'none' : ''; continue; }   // the head goes on last
+    if (el.classList.contains('sweep')) { const e = ease(clamp(since(el, v.card, line, t) / (+el.dataset.dur || .6)));
+      el.style.clipPath = `inset(${(100 * (1 - e)).toFixed(2)}% 0 0 0)`; el.style.opacity = e > 0 ? 1 : 0; continue; }
+    if (el.dataset.on !== undefined) { el.classList.toggle('on', k > 0); continue; }
+    if (el.classList.contains('strike')) { el.style.textDecorationColor = k > 0 ? 'currentColor' : 'transparent'; el.style.opacity = 1 - .45 * k; continue; }
+    if (el.dataset.w) { el.style.opacity = k; el.style.width = (+el.dataset.w0 + (el.dataset.w - el.dataset.w0) * ease(clamp(since(el, v.card, line, t) / 0.9))) + 'px'; continue; }
+    if (el._ch) continue;
+    if (ST.reveal === 'slap') { const s = since(el, v.card, line, t); el.style.opacity = s >= 0 ? 1 : 0; el._k = slapAt(s); el.style.scale = el._k; continue; }
+    el.style.opacity = k;
+    if (ST.reveal === 'rise') el.style.translate = `0 ${18 * (1 - snap(k))}px`; }
+  for (const el of card.querySelectorAll('.type,.note,.ransom')) { const s = since(el, v.card, line, t), r = RATE(el);
+    el.style.opacity = s >= 0 ? 1 : 0;
+    el._ch.forEach((c, i) => { const ds = s - i / r; c.style.opacity = ds >= 0 ? 1 : 0;
+      if (el.classList.contains('ransom')) c.style.scale = slapAt(ds); }); }
+  for (const el of card.querySelectorAll('[data-ride]')) { const path = document.getElementById(el.dataset.ride), L = path.getTotalLength();
+    const g = (el.dataset.go || el.dataset.a || '').split(':'), gid = g.length > 1 ? g[0] : lineOf(el, v.card), w = g[g.length - 1];
+    const go = IDX[gid] < IDX[line.id] ? 99 : IDX[gid] > IDX[line.id] ? -1 : t - cueTime(line, w);
+    const q = path.getPointAtLength(L * ease(clamp(go / (+el.dataset.dur || 1))));
+    el.style.left = q.x + 'px'; el.style.top = q.y + 'px'; }
+  for (const el of card.querySelectorAll('.board .pin')) el.style.scale = (el._k ?? 1) / zs;
+  for (const el of card.querySelectorAll('[data-u]')) el.style.visibility = IDX[line.id] > IDX[el.dataset.u] ? 'hidden' : '';
+  window.cardHooks?.[v.card]?.(line, p, t); window.pieceHook?.(card, line, p, t); }
+// the old card's side of "through": it grows past the frame, blurring, and is gone just after the new one shows
+function leave(card, line, t) { const k = clamp((t - line.vs) / .3); if (k >= 1) return;
+  card.style.display = 'block'; card.style.translate = 'none'; card.style.zIndex = 2; card.style.scale = Math.exp(1.9 * k * k); card.style.opacity = 1 - clamp((k - .55) / .45); card.style.filter = k > .2 ? `blur(${(5 * k * k).toFixed(1)}px)` : ''; }
 window.setTime = async function (t) {
   if (ST.twos) t = Math.floor(t * 15 + 1e-6) / 15;
   let line = lines[0]; for (const l of lines) if (t >= l.vs) line = l;
@@ -97,38 +134,13 @@ window.setTime = async function (t) {
   cap.textContent = (t >= line.start - 0.15 && t <= line.end + 0.45) ? line.cap : '';
   for (const c of document.querySelectorAll('.card')) c.style.display = 'none';
   $('#shotLayer').style.display = 'none'; spot.style.opacity = 0; speed.textContent = '';
-  stage.classList.toggle('shot', v.type !== 'card');
+  stage.classList.toggle('shot', v.type !== 'card'); stage.style.scale = stage.style.opacity = '';
   if (v.type === 'card') {
-    const card = $('#card-' + v.card); card.style.display = 'block'; arrive(card, line, t);
-    const board = card.querySelector('.board'); let zs = 1;
-    if (board && line._cam) { const r = camAt(line._cam, p); zs = 1600 / r[2];
-      board.style.transform = `scale(${zs}) translate(${-r[0]}px, ${-r[1]}px)`; board.style.setProperty('--zs', zs.toFixed(4)); }
-    for (const el of card.querySelectorAll('[data-a]')) { const k = clamp(since(el, v.card, line, t) / 0.25);
-      if (el.tagName === 'path') { const k = clamp(since(el, v.card, line, t) / (+el.dataset.dur || ST.ink || .25));
-        (el._ink || el).style.strokeDashoffset = 1 - k; el.style.markerEnd = k < 1 ? 'none' : ''; continue; }   // the head goes on last
-      if (el.classList.contains('sweep')) { const e = ease(clamp(since(el, v.card, line, t) / (+el.dataset.dur || .6)));
-        el.style.clipPath = `inset(${(100 * (1 - e)).toFixed(2)}% 0 0 0)`; el.style.opacity = e > 0 ? 1 : 0; continue; }
-      if (el.dataset.on !== undefined) { el.classList.toggle('on', k > 0); continue; }
-      if (el.classList.contains('strike')) { el.style.textDecorationColor = k > 0 ? 'currentColor' : 'transparent'; el.style.opacity = 1 - .45 * k; continue; }
-      if (el.dataset.w) { el.style.opacity = k; el.style.width = (+el.dataset.w0 + (el.dataset.w - el.dataset.w0) * ease(clamp(since(el, v.card, line, t) / 0.9))) + 'px'; continue; }
-      if (el._ch) continue;
-      if (ST.reveal === 'slap') { const s = since(el, v.card, line, t); el.style.opacity = s >= 0 ? 1 : 0; el._k = slapAt(s); el.style.scale = el._k; continue; }
-      el.style.opacity = k;
-      if (ST.reveal === 'rise') el.style.translate = `0 ${18 * (1 - snap(k))}px`; }
-    for (const el of card.querySelectorAll('.type,.note,.ransom')) { const s = since(el, v.card, line, t), r = RATE(el);
-      el.style.opacity = s >= 0 ? 1 : 0;
-      el._ch.forEach((c, i) => { const ds = s - i / r; c.style.opacity = ds >= 0 ? 1 : 0;
-        if (el.classList.contains('ransom')) c.style.scale = slapAt(ds); }); }
-    for (const el of card.querySelectorAll('[data-ride]')) { const path = document.getElementById(el.dataset.ride), L = path.getTotalLength();
-      const g = (el.dataset.go || el.dataset.a || '').split(':'), gid = g.length > 1 ? g[0] : lineOf(el, v.card), w = g[g.length - 1];
-      const go = IDX[gid] < IDX[line.id] ? 99 : IDX[gid] > IDX[line.id] ? -1 : t - cueTime(line, w);
-      const q = path.getPointAtLength(L * ease(clamp(go / (+el.dataset.dur || 1))));
-      el.style.left = q.x + 'px'; el.style.top = q.y + 'px'; }
-    for (const el of card.querySelectorAll('.board .pin')) el.style.scale = (el._k ?? 1) / zs;
-    for (const el of card.querySelectorAll('[data-u]')) el.style.visibility = IDX[line.id] > IDX[el.dataset.u] ? 'hidden' : '';
-    window.cardHooks?.[v.card]?.(line, p, t);
+    const card = $('#card-' + v.card), prev = lines[IDX[line.id] - 1]; card.style.display = 'block'; arrive(card, line, t); drawCard(card, line, p, t);
+    if (line.cut === 'through' && prev?.v.type === 'card' && prev.v.card !== v.card && t - line.vs < .3) { const old = $('#card-' + prev.v.card); drawCard(old, prev, 1, line.vs); leave(old, line, t); }
   } else {
     $('#shotLayer').style.display = 'block'; arrive($('#shotLayer'), line, t); let src = v.src;
+    if (line.cut === 'through') { const s = $('#shotLayer').style; stage.style.scale = s.scale; stage.style.opacity = s.opacity; s.scale = ''; s.opacity = 1; }   // the frame comes up with its picture
     if (v.type === 'clip') { const span = v.to - v.from, dur = line.ve - line.vs;
       src = frameAt(v.clip, span <= dur ? Math.min(v.to, v.from + (t - line.vs)) : v.from + span * p);
       if (span > dur * 1.25) speed.textContent = 'played at ×' + (span / dur).toFixed(1); }
@@ -139,6 +151,7 @@ window.setTime = async function (t) {
     if (v.spot && p >= v.spot.from && p <= v.spot.to) { const [x, y, w, h] = v.spot.r;
       Object.assign(spot.style, { left: (x-6)+'px', top: (y-5)+'px', width: (w+12)+'px', height: (h+10)+'px', opacity: Math.min(1, (p - v.spot.from) / 0.04, (v.spot.to - p) / 0.04), outlineWidth: (2/s)+'px' }); }
   }
+  window.frameHook?.(line, p, t);
   // what the viewer sees, as a string: render.mjs compares it over time to find pictures that stand still
   window.sig = v.type === 'card' ? $('#card-' + v.card).outerHTML.replace(/--b[xyr]:[^;]*;\s*/g, '') : img.src + shot.style.transform + spot.style.opacity;
   // boil comes after the signature, so the STILL check still sees a picture whose pieces only wobble

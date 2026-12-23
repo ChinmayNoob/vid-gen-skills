@@ -5,7 +5,7 @@
 import { chromium } from 'playwright-core';
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-const FPS = 30, a = process.argv.slice(2), sheet = a[0] === 'sheet';
+const FPS = JSON.parse(fs.readFileSync('style.json', 'utf8')).fps || 30, a = process.argv.slice(2), sheet = a[0] === 'sheet';
 const dir = process.cwd() + '/out/' + (sheet ? 'sheet_frames' : 'frames') + '/';
 fs.rmSync(sheet ? dir : dir + 'none', { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 const url = 'file://' + process.cwd() + '/scenes/scene.html';
@@ -13,7 +13,7 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true, args:
 const probe = await browser.newPage(); await probe.goto(url); await probe.waitForFunction('window.ready');
 const { D, hold, problems, L } = await probe.evaluate(() => ({ D: TL.duration, hold: TL.style.hold, problems, L: TL.lines.map(l => [l.id, l.vs, l.ve]) }));
 if (problems.length) { console.log(problems.join('\n')); await browser.close(); process.exit(1); }
-const from = sheet ? 0 : +(a[0] || 0), to = sheet ? D : +(a[1] || D), step = sheet ? 75 : 1, total = Math.round(D * FPS);
+const from = sheet ? 0 : +(a[0] || 0), to = sheet ? D : +(a[1] || D), step = sheet ? 2.5 * FPS : 1, total = Math.round(D * FPS);
 const frames = []; for (let f = Math.round(from * FPS); f < Math.min(total, Math.round(to * FPS)); f += step) frames.push(f);
 let next = 0;
 await Promise.all([...Array(4)].map(async () => {
@@ -30,6 +30,6 @@ await browser.close();
 const ff = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args]);
 if (sheet) { ff(['-framerate', '1', '-i', dir + '%06d.jpg', '-vf', 'scale=800:-1,tile=4x5', '-frames:v', String(Math.ceil(frames.length / 20)), 'out/sheet_%d.jpg']); console.log('sheets:', Math.ceil(frames.length / 20), 'in out/'); }
 else if (fs.readdirSync(dir).filter(f => f.endsWith('.jpg')).length < total) {   // no full render yet: the range alone
-  ff(['-framerate', '30', '-start_number', String(frames[0]), '-i', dir + '%06d.jpg', '-ss', String(from), '-i', 'out/audio.wav', '-frames:v', String(frames.length), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', 'out/preview.mp4']);
+  ff(['-framerate', String(FPS), '-start_number', String(frames[0]), '-i', dir + '%06d.jpg', '-ss', String(from), '-i', 'out/audio.wav', '-frames:v', String(frames.length), '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', 'out/preview.mp4']);
   fs.rmSync(dir, { recursive: true }); console.log('out/preview.mp4', from, 'to', to, 's'); }
-else { ff(['-framerate', '30', '-i', dir + '%06d.jpg', '-i', 'out/audio.wav', '-frames:v', String(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/video.mp4']); console.log('out/video.mp4', D, 's'); }
+else { ff(['-framerate', String(FPS), '-i', dir + '%06d.jpg', '-i', 'out/audio.wav', '-frames:v', String(total), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', 'out/video.mp4']); console.log('out/video.mp4', D, 's'); }
